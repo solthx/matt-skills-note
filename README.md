@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **88 / 97** 个已上传视频（`🔴 必看视频`: 13 ｜ `🟡 按需跳看片段`: 23 ｜ `🟢 看笔记即可`: 52；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **91 / 97** 个已上传视频（`🔴 必看视频`: 13 ｜ `🟡 按需跳看片段`: 24 ｜ `🟢 看笔记即可`: 54；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（88 篇）
+## 📚 已完成笔记速查表（91 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -112,6 +112,9 @@
 | `098` | [The Slow-Query Monitor Solution（慢查询监控实战解答）](./notes/098-the-slow-query-monitor-solution-慢查询监控实战解答.md) | `04:32` | `🟡 按需跳看片段` | 四步演进通用生产遥测自愈架构：否定 1:1 告警直推与自建队列，改用定时直拉第三方 API（如 PlanetScale，确立 Pull 优于 Push）→ 联合存量工单聚类去重并打 `mild`/`severe` 严重度标签 → 仅对无 PR 的 `SEVERE` 工单派发修复 Runner 并更新原工单；**跳看 `02:05–03:43`** | [ ] |
 | `099` | [Prototyping（工厂自动化原型生成）](./notes/099-prototyping-工厂自动化原型生成.md) | `01:52` | `🟢 看笔记即可` | 1 分 52 秒白板布题短片：将软件工厂从维护修 Bug 推向新功能创建，在探索流 `Complex` / `Simple` 下新增第三裁决分支 `If a prototype needed...`，抛出核心难题——如何围绕 Ticket Tracker 构建异步多轮原型迭代闭环，让非技术干系人直接参与打磨原型；解答全在 `100` | [ ] |
 | `100` | [Prototyping Solution（工厂自动化原型实战解答）](./notes/100-prototyping-solution-工厂自动化原型实战解答.md) | `04:37` | `🟡 按需跳看片段` | 打通多轮异步原型协同闭环：探索裁决与人工 `needs prototype` 双入口触发双态 Prototype Runner，落地带禁合标签的 Draft PR（自动预览部署）与后置工单评论，靠 `@agent` 追评携历史重入更新；确立“原型即高保真 Spec 绝不直合”及迭代环/双触发/工单即 UI 三大工厂法则；**跳看 `00:35–02:35`、`03:11–04:37`** | [ ] |
+| `101` | [Implement Spec（工厂级 Implement Spec 设计）](./notes/101-implement-spec-工厂级Implement-Spec设计.md) | `01:59` | `🟢 看笔记即可` | 压轴工厂白板布题短片：要求把 `/implement-spec` 文本技能（DAG Frontier 并发 + 共享探索笔记 + Worktree TDD + Merger + Review）转译为确定性 Orchestrator + 无状态 Runners，增加“仅输入无附带工单的 Spec”变体，并以“白班 Wayfinder 规划 / 夜班 Implement Spec 吞吐”定位工厂心脏；完整解答见 `102` | [ ] |
+| `102` | [Implement Spec Solution（工厂级 Implement Spec 实战解答）](./notes/102-implement-spec-solution-工厂级Implement-Spec实战解答.md) | `06:38` | `🟡 按需跳看片段` | 全课最高阶白板解答（多轮 DAG 循环 + 多 Runner 并行扇出汇聚）：以“远端分支 + Spec 评论指针”外化探索笔记，用确定性代码计算 Frontier，并从 `v1`（单 Runner 扛整层 Frontier 易被 5 份应用/测试撑爆）推演出 Matt 首选的 **`v2`（每票独立 Runner → 远端分支 → `Once all complete...` 汇聚屏障 → 专用 Merger Runner）**；**跳看 `02:11–05:17`** | [ ] |
+| `103` | [Wrapping Up（全课程总结与结业寄语）](./notes/103-wrapping-up-全课程总结与结业寄语.md) | `03:14` | `🟢 看笔记即可` | 全课程 9 大模块结业总览：沿着「HITL 信任底座 → Domain Language 全链路复利 → Wayfinder（披着刹车外衣的油门）→ Review（破解行业头号人工审查瓶颈）→ Codebase Design × Feedback Loops 孪生防线 → 自主软件工厂」收束因果链并附 20 项官方工程技能映射与 4 周落地路线图 | [ ] |
 
 ---
 
@@ -219,9 +222,9 @@
 - [x] `098` [The Slow-Query Monitor Solution（慢查询监控实战解答）](./notes/098-the-slow-query-monitor-solution-慢查询监控实战解答.md) (`04:32` · `🟡 按需跳看片段`)
 - [x] `099` [Prototyping（工厂自动化原型生成）](./notes/099-prototyping-工厂自动化原型生成.md) (`01:52` · `🟢 看笔记即可`)
 - [x] `100` [Prototyping Solution（工厂自动化原型实战解答）](./notes/100-prototyping-solution-工厂自动化原型实战解答.md) (`04:37` · `🟡 按需跳看片段`)
-- [ ] `101` Implement Spec
-- [ ] `102` Implement Spec Solution
-- [ ] `103` Wrapping Up
+- [x] `101` [Implement Spec（工厂级 Implement Spec 设计）](./notes/101-implement-spec-工厂级Implement-Spec设计.md) (`01:59` · `🟢 看笔记即可`)
+- [x] `102` [Implement Spec Solution（工厂级 Implement Spec 实战解答）](./notes/102-implement-spec-solution-工厂级Implement-Spec实战解答.md) (`06:38` · `🟡 按需跳看片段`)
+- [x] `103` [Wrapping Up（全课程总结与结业寄语）](./notes/103-wrapping-up-全课程总结与结业寄语.md) (`03:14` · `🟢 看笔记即可`)
 
 ### 模块 7：Live Office Hours 答疑实录（Day 1–3）
 - [ ] `OH-P04` Day 1, Morning — Office Hours

@@ -178,6 +178,13 @@
 | **Dual-Trigger Principle（双入口触发原则）** | 软件工厂通用架构法则：凡支持由 Agent 自主判断触发的工作流（如探索分支 `If a prototype needed...`），必须同步开放人工显式快捷入口（如给工单贴 `"needs prototype"` 标签）。 | `Agent-Only Automation`, 缺失人工逃生触发器 | [100](./notes/100-prototyping-solution-工厂自动化原型实战解答.md) |
 | **Iterative Artifact Loop（异步工件迭代闭环）** | 严格恪守“单次 Run 永不等人类”前提下的多轮人机协同范式：Runner 创建/更新持久化产物（Draft PR）并回评 → 人类审阅并 `@agent` 追评 → Orchestrator 装载现有产物与完整评论史发起新 Run。 | `Single-Shot Generation`, 挂起容器等待人工回复 | [100](./notes/100-prototyping-solution-工厂自动化原型实战解答.md) |
 | **Ticket Tracker as Human-to-Agent UI（工单系统即人机协同界面）** | 将团队既有的 Ticket Tracker（Linear / GitHub Issues）直接用作非技术干系人与远程 Agent 沟通、迭代与验收的一等交互前端，零本地配置成本且天然自带权限与决策历史留痕。 | 强迫非技术干系人审 Git PR 或装本地 CLI | [100](./notes/100-prototyping-solution-工厂自动化原型实战解答.md) |
+| **Fail-Loud Handoff（显式报错接力 / 禁 `|| true` 吞错）** | 多工作流链式衔接（如 `agent-implement.yml` 用 `FACTORY_PAT` 给 PR 贴 `agent:review`）时的可靠性原则：刻意省略 `\|\| true` 等静默吞错写法，确保交接失败立即让上游 Actions 变红报警，绝不让流水线“假绿断链”。 | 用 `GITHUB_TOKEN` 贴下游触发标签, 在链尾加 `\|\| true` 掩盖交接失败 | [085](./notes/085-chaining-the-whole-factory-串联整条软件工厂流水线.md) |
+| **Day Shift / Night Shift Factory Split（白班规划 / 夜班实现分工）** | 软件工厂的昼夜双班异步节律：白班由人类与 Agent 交互执行 `Wayfinder` / `/to-spec` 消除战争迷雾，夜班由 `AFK` `Implement Spec` 自动消化 Spec 并发交付代码。 | 全程人工盯盘敲代码, 跳过白班规划直接夜班盲跑 | [101](./notes/101-implement-spec-工厂级Implement-Spec设计.md) |
+| **Deterministic Orchestration Translation（确定性编排转译）** | 将原本依赖单个 Agent 靠自然语言提示词统筹子 Agent 的技能（如 `/implement-spec`）拆解并重写为确定性代码 Orchestrator + 独立无状态 Runner 的工程转换过程。 | 在远程服务器里原封不动无限挂载单会话 Agent | [101](./notes/101-implement-spec-工厂级Implement-Spec设计.md) |
+| **Frontier Fan-Out & Synchronization Barrier（前沿扇出与汇聚屏障）** | `Implement Spec v2` 的并行调度拓扑：编排器基于工单阻塞边确定性计算出当前可执行的 Frontier，为每张票并行派发 1 个独立 Runner（各自推送远端分支），在 `Once all complete...` 汇聚屏障等待全部完成后，再由专用 Merger Runner 统一合并并推进下一轮 Frontier。 | 无屏障乱序直推集成分支 | [102](./notes/102-implement-spec-solution-工厂级Implement-Spec实战解答.md) |
+| **Per-Ticket Runner vs Per-Frontier Runner（每票独立执行器 vs 单执行器承载整层前沿）** | 工厂级并行实现的算力粒度权衡：前者每张 Frontier 票独享 1 台沙箱（规避单机同时跑多份应用与测试的算力/端口瓶颈，换取少量远端分支合并与编排开销，为生产首选）；后者将整层 Frontier 塞进同一 Runner 靠 Subagent 并发。 | 照搬本地多开 Worktree 模型到低配云容器 | [102](./notes/102-implement-spec-solution-工厂级Implement-Spec实战解答.md) |
+| **Remote Branch State Externalization（远端分支状态外化）** | 面向一次性可丢弃 Runner 的非代码/中间态持久化方案：将探索阶段生成的 Markdown 调研笔记（及各票未合代码）推送到远端 Git 分支而非草稿 PR，再通过在 Spec 工单留言记录分支路径指针供下游所有 Runner 共享，待结案后延后清理。 | 开临时 Draft PR 存调研笔记, 依赖沙箱本地磁盘目录 | [102](./notes/102-implement-spec-solution-工厂级Implement-Spec实战解答.md) |
+| **Wayfinder as Accelerator（被伪装成刹车的规划油门）** | Matt 在结业复盘中对 `Wayfinder` 定位的关键修正：表面上跨会话拆票规划像是给开发踩刹车，实质上是把高模糊大需求系统化压成零歧义 Spec、源源不断向夜班软件工厂喂料的核心加速器。 | 误把跨会话规划当成官僚瀑布减速带 | [103](./notes/103-wrapping-up-全课程总结与结业寄语.md) |
 ---
 
 ## 二、课程实战项目（Cadence）领域词汇速查
