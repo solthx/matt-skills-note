@@ -70,6 +70,36 @@
 | **Agents Suffer in Silence（Agent 静默受苦）** | Coding Agent 不会主动抱怨糟糕的仓库脚手架、缺失护栏或破损工具，只会默默多发工具调用绕路；因此必须定期用 `/retro` 读原始会话日志暴露环境短板。 | 假设“任务成功 = 环境健康” | [043](./notes/043-why-retro-为什么需要复盘技能.md) |
 | **In-Repo Bad Examples（主干反面教材效应）** | 仓库 `main` 分支存量代码里残留的旧惯例（如横幅注释、测试裸插库）；Agent 在缺乏相反规则时会主动效仿存量代码，因此新增规范时必须同步清理主干坏范例。 | 只写规范文档不清理旧代码 | [045](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) |
 | **Branded Types（TypeScript 品牌类型）** | 利用 TypeScript 类型系统附加唯一品牌标记，将易混淆的原始类型（如 `PlainText` 与 `Markdown`）升级为编译期互斥的名义类型，把脆弱的注释约束转化为 `tsc` 确定性防线。 | 用裸 `string` + 注释提醒 | [045](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) |
+| **Vibe Coding（氛围编程）** | 不看代码、不审 Diff、一路 `Accept All` 仅靠结果感受驱动 AI 写代码的做法；适合一次性周末玩具，用于长期线上系统会迅速制造高危遗留代码库。 | `AI-assisted engineering`（有人工战略把关的工程协作） | [046](./notes/046-rescuing-a-legacy-codebase-拯救遗留代码库.md) |
+| **Tactical vs. Strategic Programming（战术编程 vs 战略编程）** | 源自 Ousterhout（2018）：战术编程（中士）只求眼前功能跑通，战略编程（将军）维持代码库长期健康与可变更性；AI 时代 Agent 默认只做战术，人类必须承担战略。 | `Over-engineering`（无必要过度抽象） | [046](./notes/046-rescuing-a-legacy-codebase-拯救遗留代码库.md) |
+| **Tactical Tornado（战术龙卷风）** | 源自 Ousterhout（2018），指代码产出极快却完全只做战术开发、在身后留下一片架构废墟的高产程序员——精准映射缺乏人类战略引导的 Coding Agent。 | `10x Engineer` | [046](./notes/046-rescuing-a-legacy-codebase-拯救遗留代码库.md) |
+| **Tautological Test（同义反复测试）** | 仅复述实现代码或断言内部静态常量（如 `assert.equal(MAX_RETRIES, 3)`）、未验证任何真实行为的低价值结构敏感测试；治本之道是靠深模块设计让烂测试无法写出。 | `Behavioral Test` | [047](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) |
+| **Module（模块）** | `codebase-design` 核心词：任何拥有接口与实现的代码单元，刻意保持尺度无关（函数、类、包或跨层切片）。 | `unit`, `component`, `service` | [047](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) |
+| **Interface（接口）** | 调用方为正确使用某模块而必须了解的全部事实：除类型签名外，还包括不变量、调用顺序约束、错误模式、必填配置与性能特征。 | `API`, `signature`（仅指类型表面，过窄） | [047](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) |
+| **Depth / Deep vs. Shallow Module（模块深度 / 深浅模块）** | 接口处的行为杠杆率——调用方或测试每学习一单位接口所能撬动的行为量；小接口藏厚行为为深模块，接口复杂度接近实现为浅模块（刻意拒绝行数比定义）。 | 按“实现行数 / 接口行数”机械衡量 | [047](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) |
+| **Leverage（调用杠杆）** | 调用方与测试从深模块获得的收益：以极小接口学习成本撬动高价值行为，一套实现在 N 处调用点与 M 个测试中持续复利。 | — | [047](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) |
+| **Locality（维护局部性）** | 维护者（含 Agent）从深模块获得的收益：变更、Bug、领域知识与验证全部收敛在单一模块内，改一次即修复所有调用方。 | 逻辑散落复制到多处调用方 | [047](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) |
+| **The Deletion Test（删除测试）** | 辨别浅模块是否应删除的试金石：想象删掉模块并内联其实现，若复杂度消失则属纯透传应删除；若复杂度在 N 处调用方重现则说明它在承重（应保留或加深）。 | 仅凭“文件短小”误删合法共享模块 | [048](./notes/048-searching-for-shallow-modules-寻找浅模块练习.md) |
+| **Adapter（适配器）** | 源自 Ports & Adapters：坐落在 Seam（接缝）处、负责满足接口契约的具体角色实现（如 `Live Database` vs `Test Database`、`Real Time` vs `Fake Time`）；强调插槽角色而非代码体量。 | 在非接缝语境下混替 `Implementation` | [050](./notes/050-seams-and-adapters-接缝与适配器.md) |
+| **One-Adapter vs. Two-Adapter Seam Rule（双适配器真实接缝原则）** | `codebase-design` 接缝纪律：只有一个 Adapter 的接缝只是假想接缝（多余间接跳转），至少存在两个合理 Adapter（通常为生产实现 + 测试替身）才值得切出真实接缝。 | 预防性提前为单一实现强加接口层 | [050](./notes/050-seams-and-adapters-接缝与适配器.md) |
+| **Clock Seam（时钟接缝）** | 将函数内部对 `new Date()` / `Date.now()` 的隐式读取提升为显式 `now: Date` 参数，使时间窗口与聚合计算成为纯确定性函数，彻底摆脱脆弱的全局 `vi.useFakeTimers()`。 | 滥用 `vi.useFakeTimers()` | [051](./notes/051-making-legacy-code-testable-让遗留代码可测试.md) |
+| **Local-Substitutable Dependency（本地可替代依赖）** | `codebase-design/DEEPENING.md` 依赖四分类之一：拥有真实本地替身（如内存 SQLite `createTestDb()`、PGLite、内存文件系统）的依赖；测试时直接注入本地替身，无需额外抽象单实现 Repository 接口。 | 为单实现数据库强写 Mock Repository | [051](./notes/051-making-legacy-code-testable-让遗留代码可测试.md) |
+| **Mutation Testing（变异测试 / 故障注入自检）** | 测试完成后刻意逐一向生产代码植入真实业务逻辑 Bug（如 `052` 注入 12 处变异），验证测试套件能否真正变红捕错，专门揪出只刷行覆盖率却漏测核心边界的测试盲区。 | 盲信 Line Coverage 百分比 | [052](./notes/052-making-legacy-code-testable-solution-让遗留代码可测试实战解答.md) |
+| **Hypothetical Seam vs Real Seam（假想接缝 vs 真实接缝）** | 判断抽象是否过度的硬标准：背后只有一个适配器（如仅有一套数据库实现）的接口属于徒增间接层的假想接缝；至少有两个真实适配器（生产库 + 内存测试库，或真实时钟 + 固定日期）才构成真实接缝。 | 无脑套用 Repository / DI 样板 | [052](./notes/052-making-legacy-code-testable-solution-让遗留代码可测试实战解答.md) |
+| **Entry Points, Not a Barrel（多入口文件而非桶文件）** | `/setup-ts-deep-modules` 的公共面设计原则：模块根目录下的所有文件均视为公共入口（如 `index.ts`、`client.ts`、`index.server.ts`），鼓励按端/职责拆小入口，反对用一个大 `index.ts` 桶文件全量转导出子树。 | `Barrel File`（全量 re-export 桶文件） | [053](./notes/053-enforcing-module-boundaries-强制模块边界.md) |
+| **Path-Depth Visibility（路径深度可见性）** | 在缺少原生包私密机制的 TypeScript 中，用 `dependency-cruiser` 正则按路径深度划分可见性：`<root>/<pkg>/*` 根目录为公有入口，任意子目录（如 `lib/`、`tests/`）自动私有，新增子目录免改配置。 | 手动维护每个模块的导出白名单 | [053](./notes/053-enforcing-module-boundaries-强制模块边界.md) |
+| **Tests-Through-Entrypoints（测试走公共入口铁律）** | `dependency-cruiser` 核心 `error` 规则：连模块自身的 `tests/` 目录也禁止导入自己的 `lib/` 内部文件，只能经由公共根入口测试，从物理上根治 AI 绕过接口测私有实现的顽疾。 | 单元测试直接 `import` 模块私有 helper | [053](./notes/053-enforcing-module-boundaries-强制模块边界.md) |
+| **Prove the Rules Bite（验证规则能咬人）** | 配置任何静态边界或架构检查后的强制负向验收动作：必须针对每一条规则（含定制规则）亲自植入一次真实违规，亲眼看到工具报红拦截再撤销复绿，防止“代码改干净了但护栏漏写”。 | 规则写完跑一次全绿即默认生效 | [053](./notes/053-enforcing-module-boundaries-强制模块边界.md) |
+| **Interface-Hiding vs Layering（接口隐藏 vs 分层依赖）** | 两类正交的模块边界规则：接口隐藏管 **HOW**（必须走根入口、禁碰子目录内部）；分层管 **WHICH**（哪个业务模块允许依赖哪个模块），前者应默认开启、后者按需渐进添加。 | 把接口封装与全库分层规则混在一起一次过度设计 | [053](./notes/053-enforcing-module-boundaries-强制模块边界.md) |
+| **Dual-Layer Boundary Defense（双层边界防线）** | 用确定性 **Automated Checks**（`dependency-cruiser`）拦截越界导入，再叠加 **Automated Review**（在 `CODING_STANDARDS.md` 写明架构意图并由 `/code-review` 审 Diff），防止拥有写权限的 Agent 偷改 Linter 配置作弊。 | 单靠 Linter 配置防范 Agent 绕过约束 | [054](./notes/054-enforcing-module-boundaries-solution-强制模块边界实战解答.md) |
+| **Incremental Boundary Ratcheting（渐进式边界棘轮）** | 遗留代码库演进策略：不强求首日全库禁绝 `routes -> db`，每抽离迁入一个深模块就往 `.dependency-cruiser.cjs` 锁死对应路由，使架构洁净度只进不退。 | 存量老仓库第一天全局封禁导致 CI 全红 | [054](./notes/054-enforcing-module-boundaries-solution-强制模块边界实战解答.md) |
+| **Deepening Opportunity（模块加深机会）** | 将接口几乎与实现一样宽的浅模块或散落多处的逻辑，收拢为“小接口 + 厚实现 + 清晰接缝”深模块的高杠杆重构候选，由 `/improve-codebase-architecture` 经 YAGNI 热点筛选与 Deletion Test 产出。 | `General Cleanup`, `Refactoring` | [055](./notes/055-the-improve-codebase-architecture-skill-代码库架构改进技能.md) |
+| **Scope Before You Scan / YAGNI Hot Spots（热点优先扫描）** | `/improve-codebase-architecture` 未指定目标时的范围收敛原则：先扫描近期 `git log --oneline` 定位高频变动热区，不为长期无人修改的冷代码做无回报重构。 | 全仓地毯式静态重构 | [055](./notes/055-the-improve-codebase-architecture-skill-代码库架构改进技能.md) |
+| **Load-bearing Rejection ADR（承重否决记录）** | 在架构审查中工程师因长期有效的业务/工程约束否决某项加深建议时，当场沉淀的极简 ADR，用于防止未来扫描反复重提同一建议。 | 口头跳过或记录“现在没空”等临时理由 | [055](./notes/055-the-improve-codebase-architecture-skill-代码库架构改进技能.md) |
+| **Plain-Value Seam（纯值接缝）** | 将 HTTP `Request`/Cookie 解析隔离在薄入口层，向核心深模块仅传入纯数据值（如 `Person`/`Viewer`），从而让核心业务逻辑测试彻底零 `Request`、零 Session Mock。 | 把 `Request` 对象直接透传进业务深模块 | [056](./notes/056-the-improve-codebase-architecture-skill-solution-代码库架构改进技能实战解答.md) |
+| **AI-Navigability（AI 可导航性）** | 通过深模块、高 Locality 与显式领域命名，使 Coding Agent 以极少文件跳转和低 Token 消耗即可精准定位规则、安全修改且不漏改散落副本的代码库结构品质。 | 盲目拆分过细小函数导致四处跳转 | [056](./notes/056-the-improve-codebase-architecture-skill-solution-代码库架构改进技能实战解答.md) |
+| **Design It Twice（多路并行接口设计）** | 源自 John Ousterhout *APOSD*，在 AI 时代通过并行派发 3+ 独立上下文子 Agent（按极简、灵活、高频调用者等互斥约束）设计截然不同的深模块接口，按 Depth/Locality/Seam 对比并融合出最优解（见 `DESIGN-IT-TWICE.md`）。 | 直接接受 Agent 给出的首个接口草案 | [057](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) |
+| **Walking Up the Hill（持续爬坡式架构保养）** | 在日常功能迭代间隙穿插周期性模块加深与架构维护，持续提升代码库 AI 可导航性与测试含金量，避免堆积到失控后搞高风险大爆炸重写。 | `Big Bang Rewrite`, 只堆功能不还架构债 | [057](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) |
 ---
 
 ## 二、课程实战项目（Cadence）领域词汇速查
@@ -103,3 +133,6 @@
 | **Discussion Question / Discussion Reply** | Cadence 课程讨论区的提问与回复；新提问通知课程 `Instructor`（讲师本人发帖除外），新回复仅通知原提问者（作者自回除外），评论删除时对应 Notification 同步归档消失。 | `Comment`（不区分提问/回复触发规则的泛称） | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
 | **Bookmark** | `Student` 对单个 `Lesson` 的收藏标记（每名学员每节课至多一个），汇总展示在 `/saved` 页面。 | `Favorite`, `Star` | [039](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) |
 | **Note** | `Student` 针对单个 `Lesson` 撰写的个人学习笔记（每名学员每节课至多一条，清空正文即删除），严格私密归属撰写学员本人，讲师不可查看。 | `Comment`, 公开备注 | [039](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) |
+| **Purchasing-Power Price** | 按买方所在国家提供的购买力折扣价（与原价 Purchase 区分，用于判断是否触发 `Country Lock`）。 | `PPP price`, `regional price` | [057](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) |
+| **Country Lock** | 以 `Purchasing-Power Price` 购买的 `Purchase` 仅限在购买国使用的规则（仅保留纯领域定义于 `GLOSSARY.md`；`ADR-0013` 补充规定 `Team Licence` 仅在认领 `Seat` 时校验）。 | `PPP block`, `geo-block`, `region lock` | [057](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) |
+| **Person** | Cadence 权限模块（`app/modules/permissions/person.server.ts`）中代表当前已登录用户身份的领域词，替代违和的技术词 `Viewer`。 | `Viewer`, `User` | [057](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) |

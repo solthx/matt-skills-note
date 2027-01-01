@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **33 / 97** 个已上传视频（`🔴 必看视频`: 6 ｜ `🟡 按需跳看片段`: 8 ｜ `🟢 看笔记即可`: 19；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **45 / 97** 个已上传视频（`🔴 必看视频`: 8 ｜ `🟡 按需跳看片段`: 12 ｜ `🟢 看笔记即可`: 25；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（33 篇）
+## 📚 已完成笔记速查表（45 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -57,6 +57,18 @@
 | `043` | [Why Retro（为什么需要复盘技能）](./notes/043-why-retro-为什么需要复盘技能.md) | `03:17` | `🟢 看笔记即可` | 提出人工审查第三透镜 **Make It Matter**（“永不对 Agent 留两次相同评论”）与三层反向反馈闭环；拆解 `/retro` 翻查会话日志改造环境的 7 大类目与“机械违规做检查、主观判断进 `CODING_STANDARDS.md`”铁律 | [ ] |
 | `044` | [Trying Out Retro（试用复盘技能练习）](./notes/044-trying-out-retro-试用复盘技能练习.md) | `01:30` | `🟢 看笔记即可` | 1 分半练习布置短片：反面示范并删掉一次性实现评论 `"Use /bookmarks instead"`，强调留给 `/retro` 的 PR 评论应聚焦流程与规范模式，并附带 `Grab all the PR comments too.` 联查本地日志与 GitHub 评论 | [ ] |
 | `045` | [Trying Out Retro Solution（试用复盘技能实战解答）](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) | `07:16` | `🔴 必看视频` | 模块 3 压轴实战：5 条流程导向 PR 评论 + `/retro` 跨 6 个会话挖出「`+556` 行修复提交未再审」与「主干横幅注释反教坏 Agent」两大根因；示范严禁自动套用、否决过火规则、清理主干坏范例，并将纯文本注释升维为 `Markdown`/`PlainText` Branded Types 编译期防线 | [ ] |
+| `046` | [Rescuing A Legacy Codebase（拯救遗留代码库）](./notes/046-rescuing-a-legacy-codebase-拯救遗留代码库.md) | `04:59` | `🟢 看笔记即可` | 模块 4 开篇定调：代码库就是 Coding Agent 的运行环境（Environment），而 Agent 与 DeepSWE 等评测天生只做「战术编程」（Tactical Tornado），唯有人类补位「战略编程」治理复杂度，才能救活一动就崩的 Vibe-coded 遗留代码库 | [ ] |
+| `047` | [A Language For Good Codebases（好代码库的通用语言）](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) | `10:19` | `🟡 按需跳看片段` | 引入 `codebase-design` 严格 8 词词表，以 `JSON.parse` 与 `shallowGit`/`deepGit` 拆解深模块如何兑现 Leverage、Locality 与信息隐藏，从结构上让同义反复烂测试写不出来；**跳看 `02:55–04:52` 与 `07:10–08:06`（12 模块蓝盒认知负荷切换动画）** | [ ] |
+| `048` | [Searching For Shallow Modules（寻找浅模块练习）](./notes/048-searching-for-shallow-modules-寻找浅模块练习.md) | `01:47` | `🟢 看笔记即可` | 1 分 47 秒练习布置短片：用 **The Deletion Test（删除测试）** 区分两类浅模块——纯透传（`stringify`）直接删除内联、重复拼装（`deepGit.pull`）向上加深；只读运行 `/codebase-design` 审计仓库并检验术语体感 | [ ] |
+| `049` | [Searching For Shallow Modules Solution（寻找浅模块实战解答）](./notes/049-searching-for-shallow-modules-solution-寻找浅模块实战解答.md) | `04:21` | `🟡 按需跳看片段` | 1 条聚焦后端安全与测试覆盖的只读 `/codebase-design` Prompt（`1m 12s` / `51.1k` tokens）挖出未授权 POST 任意 `quizId` 泄露答案的线上高危漏洞、零测试 `access.server.ts` 及 15 处复制归属校验，并区分出通过删除测试的合法小模块（`lib/notes.ts`）；**跳看 `00:35–03:07`** | [ ] |
+| `050` | [Seams & Adapters（接缝与适配器）](./notes/050-seams-and-adapters-接缝与适配器.md) | `04:41` | `🟢 看笔记即可` | 补齐 `codebase-design` 最后两词 **Seam**（Michael Feathers）与 **Adapter**（Ports & Adapters）；用 4 行 `daysSince(iso)` → `daysSince(iso, now: Date)` 消灭 `vi.useFakeTimers()` 样板地狱，并打通 `resolveAccess(db, ...)` 开缝测试与官方 4 类依赖分诊原则 | [ ] |
+| `051` | [Making Legacy Code Testable（让遗留代码可测试）](./notes/051-making-legacy-code-testable-让遗留代码可测试.md) | `02:34` | `🟢 看笔记即可` | 2 分半钟练习破题：剖析 ~2,000 行零测试 `instructor.analytics.tsx`（~291 行内联 loader）四大不可测病因（全局 `db`、逻辑全内联、请求强耦合、6 处 `new Date`），确立接手 Vibe-coded 遗留库首步——用 `/codebase-design` 抽深模块并注入 `db` 与 `now` 接缝；完整解答见 `052` | [ ] |
+| `052` | [Making Legacy Code Testable Solution（让遗留代码可测试实战解答）](./notes/052-making-legacy-code-testable-solution-让遗留代码可测试实战解答.md) | `04:58` | `🟡 按需跳看片段` | 用“先过接口再动工”护栏驱动 `/codebase-design` 落地 5 项深模块决策（传原始 `URLSearchParams` 锁住鉴权边界、单入口保局部性、直用内存 SQLite 拒绝多余 Repository、穿透 `rangeStart(range, now)`），路由砍半且 Loader 缩至 4 行；**跳看 `00:39–02:15` 与 `04:15–04:58`** 12 处变异测试抓 2 个盲区与 2 条诚实 Caveats | [ ] |
+| `053` | [Enforcing Module Boundaries（强制模块边界）](./notes/053-enforcing-module-boundaries-强制模块边界.md) | `04:02` | `🟢 看笔记即可` | 将模块边界校验下沉为确定性 **Automated Checks**：用 `dependency-cruiser` 与隐藏实验技能 `/setup-ts-deep-modules` 以路径深度强制执行“根目录多入口（非 Barrel）、子目录全私有、测试亦须走入口、零循环”，并追加路由禁直连 `~/db` 定制约束；完整落地与踩坑见 `054` | [ ] |
+| `054` | [Enforcing Module Boundaries Solution（强制模块边界实战解答）](./notes/054-enforcing-module-boundaries-solution-强制模块边界实战解答.md) | `06:15` | `🔴 必看视频` | 模块边界落地与红队验活实录：展示 `createInstructorAnalytics` + `/* @__PURE__ */` 工厂单例接缝与 `tests-through-entrypoints` 物理封杀测私有实现；**现场抓包 Claude 改完代码却静默漏写定制禁 DB 规则**，并最终筑起 `dependency-cruiser` + `CODING_STANDARDS.md` 双层防作弊防线 | [ ] |
+| `055` | [The improve-codebase-architecture Skill（代码库架构改进技能）](./notes/055-the-improve-codebase-architecture-skill-代码库架构改进技能.md) | `02:57` | `🟢 看笔记即可` | 3 分钟技能源码通读与练习布置：拆解 `/improve-codebase-architecture` 的只读诊断三步曲（`git log` YAGNI 热点筛选 + Deletion Test → OS 临时目录自包含 HTML 报告且严禁早产接口 → 选定后 Grilling + Inline 领域建模与承重否决 ADR），实战报告演示全在 `056` | [ ] |
+| `056` | [The improve-codebase-architecture Skill Solution（代码库架构改进技能实战解答）](./notes/056-the-improve-codebase-architecture-skill-solution-代码库架构改进技能实战解答.md) | `05:35` | `🟡 按需跳看片段` | 仅耗 `36.3k`（4% 上下文）扫出 `access.server.ts` 碎片化与 2 个安全洞（4 导入 / `~25` 路由自实现 / 15 份 `getUserById` 副本 / 0 测试），生成 4 张分层候选卡并跳过 `Speculative` 选中 1+2+3；**跳看 `00:55–03:37`** 直观感受 HTML 深模块与 `Request → Viewer` 纯值接缝视觉对比 | [ ] |
+| `057` | [implement-spec For Refactors（用 `/implement-spec` 做架构重构）](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) | `11:16` | `🔴 必看视频` | 模块 4 压轴端到端重构实战：24 问 Grilling + 秒剪 `GLOSSARY.md` 实现细节膨胀 + **3 路并行「Design It Twice」子 Agent 合成 Hybrid 接口** + `ADR-0013` + Spec `#36` & 11 票 DAG（`#37–#47`），`/clear` 后 `/implement-spec 36` 在 `spec-36-permissions` 跑通 644 测试、迁移 29 处路由并暴露 GitHub 提前关单暗坑 | [ ] |
 
 ---
 
@@ -105,18 +117,18 @@
 - [x] `045` [Trying Out Retro Solution（试用复盘技能实战解答）](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) (`07:16` · `🔴 必看视频`)
 
 ### 模块 4：拯救遗留代码、深浅模块、Seams 与架构重构（`046–057`）
-- [ ] `046` Rescuing A Legacy Codebase
-- [ ] `047` A Language For Good Codebases
-- [ ] `048` Searching For Shallow Modules
-- [ ] `049` Searching For Shallow Modules Solution
-- [ ] `050` Seams & Adapters
-- [ ] `051` Making Legacy Code Testable
-- [ ] `052` Making Legacy Code Testable Solution
-- [ ] `053` Enforcing Module Boundaries
-- [ ] `054` Enforcing Module Boundaries Solution
-- [ ] `055` The improve-codebase-architecture Skill
-- [ ] `056` The improve-codebase-architecture Skill Solution
-- [ ] `057` implement-spec For Refactors
+- [x] `046` [Rescuing A Legacy Codebase（拯救遗留代码库）](./notes/046-rescuing-a-legacy-codebase-拯救遗留代码库.md) (`04:59` · `🟢 看笔记即可`)
+- [x] `047` [A Language For Good Codebases（好代码库的通用语言）](./notes/047-a-language-for-good-codebases-好代码库的通用语言.md) (`10:19` · `🟡 按需跳看片段`)
+- [x] `048` [Searching For Shallow Modules（寻找浅模块练习）](./notes/048-searching-for-shallow-modules-寻找浅模块练习.md) (`01:47` · `🟢 看笔记即可`)
+- [x] `049` [Searching For Shallow Modules Solution（寻找浅模块实战解答）](./notes/049-searching-for-shallow-modules-solution-寻找浅模块实战解答.md) (`04:21` · `🟡 按需跳看片段`)
+- [x] `050` [Seams & Adapters（接缝与适配器）](./notes/050-seams-and-adapters-接缝与适配器.md) (`04:41` · `🟢 看笔记即可`)
+- [x] `051` [Making Legacy Code Testable（让遗留代码可测试）](./notes/051-making-legacy-code-testable-让遗留代码可测试.md) (`02:34` · `🟢 看笔记即可`)
+- [x] `052` [Making Legacy Code Testable Solution（让遗留代码可测试实战解答）](./notes/052-making-legacy-code-testable-solution-让遗留代码可测试实战解答.md) (`04:58` · `🟡 按需跳看片段`)
+- [x] `053` [Enforcing Module Boundaries（强制模块边界）](./notes/053-enforcing-module-boundaries-强制模块边界.md) (`04:02` · `🟢 看笔记即可`)
+- [x] `054` [Enforcing Module Boundaries Solution（强制模块边界实战解答）](./notes/054-enforcing-module-boundaries-solution-强制模块边界实战解答.md) (`06:15` · `🔴 必看视频`)
+- [x] `055` [The improve-codebase-architecture Skill（代码库架构改进技能）](./notes/055-the-improve-codebase-architecture-skill-代码库架构改进技能.md) (`02:57` · `🟢 看笔记即可`)
+- [x] `056` [The improve-codebase-architecture Skill Solution（代码库架构改进技能实战解答）](./notes/056-the-improve-codebase-architecture-skill-solution-代码库架构改进技能实战解答.md) (`05:35` · `🟡 按需跳看片段`)
+- [x] `057` [implement-spec For Refactors（用 `/implement-spec` 做架构重构）](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) (`11:16` · `🔴 必看视频`)
 
 ### 模块 5：自动化防线、编码规范修剪、Lint、变异测试与调试验证（`058–072`）
 - [ ] `058` Making Bad Code (Nearly) Impossible
