@@ -2,7 +2,22 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **97 / 97** 个已上传视频（`🔴 必看视频`: 13 ｜ `🟡 按需跳看片段`: 29 ｜ `🟢 看笔记即可`: 55；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **97 / 97** 个已上传视频（`🔴 必看视频`: 13 ｜ `🟡 按需跳看片段`: 29 ｜ `🟢 看笔记即可`: 55；`001–012` 已自学完成）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+
+---
+
+## 🎓 10 小时速通冲刺 & 助教伴学系统（从 `013` 开课）
+
+已围绕全课程 `013–103` + 6 场 Office Hours 整理出一套**硬门禁、零废话的 10 小时助教伴学套件**（融合 Matt Pocock `/teach` 认知科学机制：**定向导学 → `0..k` 题闭卷检索考核 → 严格批改追问 → 进度入档 → 通关解锁下一课**）：
+
+| 伴学文件 | 定位与作用 |
+| :--- | :--- |
+| [📅 `study/SYLLABUS.md`](./study/SYLLABUS.md) | **10 小时（600m）上课节奏表**：52 教学单元 + 毕业 Boss 考、精确跳看时间戳、`k=0..2` 题量分配与 64m 强制休息 |
+| [📖 `study/TEXTBOOK.md`](./study/TEXTBOOK.md) | **全课程压缩核心教材**：6 大模块因果全景图 + 7 张工程决策速查表 + Office Hours 8 大黄金法则 |
+| [📝 `study/QUIZ-BANK.md`](./study/QUIZ-BANK.md) | **75 题分层闯关题库**：覆盖全课与跨模块间隔回捞，内置折叠版助教评分要点与半对追问（答题前请勿展开） |
+| [📊 `study/PROGRESS.md`](./study/PROGRESS.md) | **实时进度与通关看板**：记录当前 `▶️` 单元、已通关状态与待回捞薄弱点队列（开局已锚定 `U01 · 013`） |
+| [🧠 `study/LEARNING-RECORDS.md`](./study/LEARNING-RECORDS.md) | **ADR 风格认知记录**：沉淀已验证掌握项与被纠偏误区，动态校准助教出题难度（ZPD） |
+| [🤖 `.agents/skills/course-ta/SKILL.md`](./.agents/skills/course-ta/SKILL.md) | **可复用助教 Skill**：无论在当前会话还是新开省额度会话，发送 **「开始上课」** 即可无缝按进度开讲 |
 
 ---
 
@@ -249,18 +264,26 @@
 ```text
 matt-skills-note/
 ├── README.md                                          # 本页：总览仪表盘 + 全课程速查表
-├── GLOSSARY.md                                        # 全系列中英核心术语表（方法论 + Cadence 业务词）
+├── GLOSSARY.md                                        # 全系列中英核心术语表（235 词：方法论 + Cadence 业务词）
 ├── TEMPLATE.md                                        # 单课深度延伸版笔记标准模板（含 ⚡ 无损精华总结）
 ├── .gitignore                                         # 忽略本地音视频/字幕文件，保持公开仓库整洁
+├── study/
+│   ├── SYLLABUS.md                                    # 10 小时（600m）高密度上课节奏表（U01–U52 + FINAL）
+│   ├── TEXTBOOK.md                                    # 全课程压缩核心教材与 7 张实战决策速查表
+│   ├── QUIZ-BANK.md                                   # 75 题分层闯关题库（内置折叠版助教评分要点与追问）
+│   ├── PROGRESS.md                                    # 实时学习进度、闯关状态与待回捞薄弱点看板
+│   └── LEARNING-RECORDS.md                            # ADR 风格个人认知沉淀与被纠偏误区记录（ZPD）
 ├── .agents/
 │   ├── environment.json                               # 新云端会话自动检查并安装 ffmpeg
 │   └── skills/
+│       ├── course-ta/
+│       │   └── SKILL.md                               # 严格硬门禁 0..k 助教伴学 Skill
 │       └── lesson-note/
 │           ├── SKILL.md                               # 固化的省额度笔记生产 Skill（Plan A）
 │           └── scripts/
 │               └── extract-media.py                   # ffmpeg 提取 64kbps 纯音频 + 带时间戳去重关键帧脚本
 └── notes/
-    └── NNN-<english-slug>-<简短中文标题>.md            # 各课深度中文笔记（含无损精华总结与最新源码对照）
+    └── NNN-<english-slug>-<简短中文标题>.md            # 97 篇深度中文笔记（含无损精华总结与最新源码对照）
 ```
 
 ---
