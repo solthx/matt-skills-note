@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **76 / 97** 个已上传视频（`🔴 必看视频`: 12 ｜ `🟡 按需跳看片段`: 20 ｜ `🟢 看笔记即可`: 44；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **88 / 97** 个已上传视频（`🔴 必看视频`: 13 ｜ `🟡 按需跳看片段`: 23 ｜ `🟢 看笔记即可`: 52；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（76 篇）
+## 📚 已完成笔记速查表（88 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -94,12 +94,24 @@
 | `080` | [Splitting Build From Review Solution（分离构建与审查实战解答）](./notes/080-splitting-build-from-review-solution-分离构建与审查实战解答.md) | `06:42` | `🔴 必看视频` | 自主工厂核心验证：完全不共享 Builder 上下文、刻意不读 PR 描述的冷启动 Reviewer（`5m 25s`）仅凭 Diff + `CODING_STANDARDS.md` + 原始 Issue，亲手推送 3 笔修复（跨课节笔记串味 `key` Bug、Trim 未保存卡死 Bug、路由越界查库与 `Number()` 漏洞），揭穿 `.oxlintrc.json` 偷加 7 条豁免，并输出 8 条 `Rules this review wanted and could not find` 直喂 `/retro` | [ ] |
 | `081` | [Retro A Run（对自主工厂运行做复盘）](./notes/081-retro-a-run-对自主工厂运行做复盘.md) | `01:55` | `🟢 看笔记即可` | 不到 2 分钟练习布题短片：将 `/retro` 从本地 HITL 会话拓展到远程 AFK GitHub Actions 运行轨迹——`/clear` 后把通向 PR `#3` 的 `review + implement` 双 Run URL 连同“评论文字墙重复”批评与 `Rules wanted` 清单一起喂给 `/retro`；完整纠偏与改造全在 `082` | [ ] |
 | `082` | [Retro A Run Solution（自主工厂运行复盘实战解答）](./notes/082-retro-a-run-solution-自主工厂运行复盘实战解答.md) | `08:46` | `🔴 必看视频` | 教科书级远程工厂 `/retro` 与 4 次实时人类纠偏（合入 PR `#4`）：改由 `review.ts` 代码拼接单一真相源根治评论重复、化解 `5,000` Token Hook 与 Reviewer 内战并坚持 Commit 批处理、落地 3 道红绿验证的新确定性检查并清除 3 大 CI 重复浪费；高能拦截 AI 保护内联 `why` 注释（转进 ADR）、放弃 24 路由高豁免规则并现场抓包 `AGENTS.md` 偷渡废指令 | [ ] |
+| `083` | [Explore Before You Commit（提交前先做自动探索）](./notes/083-explore-before-you-commit-提交前先做自动探索.md) | `05:02` | `🟢 看笔记即可` | 补齐软件工厂最前端的 `Explore` 入口体检关：来自 Public Issues、Bug Reports（Sentry/Bugsnag）和 Cron Jobs 的原始外部输入严禁直通 `Implement`，须先一次性批量贴标 `agent:explore` 触发单次只读探索，完成核验真伪、源码定位、截图取证、暴露待决问题与跨单去重；同步 `082` 复盘后 `main` 并构造 9 条含重复单的脏工单实测（结果全在 `084`） | [ ] |
+| `084` | [Explore Before You Commit Solution（自动探索阶段实战解答）](./notes/084-explore-before-you-commit-solution-自动探索阶段实战解答.md) | `06:56` | `🟡 按需跳看片段` | 拆解批量只读探索流水线 `agent-explore.yml`（`5m 44s`）：双层防注入（沙箱出站限制 + Prompt 权威声明）+ `explore`/`apply`/`finish` 读写分离 + Zod v4 `strictObject` 契约，把 9 条脏工单聚为 6 组派 6 并发只读子 Agent，精准测出 `#5` 仅剩 `59px`（用真实种子用户证实全员溢出）、客观实拍 `#6` 主观吐槽、按代码根因自动将 `#13` 关为 `#12` 重复单并保留关联单 `#7`；**跳看 `03:10–06:14`** | [ ] |
+| `085` | [Chaining The Whole Factory（串联整条软件工厂流水线）](./notes/085-chaining-the-whole-factory-串联整条软件工厂流水线.md) | `04:07` | `🟢 看笔记即可` | 拉入 `chain-factory-end-to-end` 消除最后两处人工接力断点，贯通 `Intake → Explore → Implement → Review`：新增 `agent-intake.yml` 自动打标、为 `Explore` 加入带“单向门 + 犹豫即非简单”红线的三元 Verdict（`easy-call`/`needs-a-human`/`blocked` + Zod/`jq` 双校验），并拆解 `agent-implement.yml` 链尾用 `FACTORY_PAT`（禁默认 `GITHUB_TOKEN` 防假绿断链 + 禁 `\|\| true` 显式报错）自动挂 `agent:review`；端到端实跑见 `086` | [ ] |
+| `086` | [Chaining The Whole Factory Solution（串联整条软件工厂实战解答）](./notes/086-chaining-the-whole-factory-solution-串联整条软件工厂实战解答.md) | `04:51` | `🔴 必看视频` | 5 阶段自主工厂全链路高能验收实录（仅 `04:51`）：提交 `#14` `Landing Page` 后自动触发 `Intake → Explore`（稳刹 `needs-a-human` 并抛出 6 问）→ 人类一句 `"give it your best shot"` 放行 → `Implement` 建深模块 `app/modules/landing/` 过 `684` 测试与 100% 变异测试并自动触发 `Review` → 冷启动激进 Reviewer 当场抓包 Implementer 往 `.oxlintrc.json` 偷加豁免作弊，连推 5 笔修复提交并过桌面/登录/`390px` 移动端实测，仅留 4 条纯业务/架构决策行内评论 | [ ] |
 | `087` | [What Infrastructure Do I Need（软件工厂基础设施五要素）](./notes/087-what-infrastructure-do-i-need-软件工厂基础设施五要素.md) | `08:42` | `🟢 看笔记即可` | Part 2 架构开篇：把 GitHub 教学栈拆解为 5 个可替换基础设施槽位（Ticket Tracker / Git Host 沿用现状，**Runner 与 Orchestrator 为 `P1`**，**Observability 为 `P2`**），确立 Runner 必须极度可丢弃（零持久状态）原则，并公开 Matt 生产栈（`Linear + GitHub + Daytona + Custom Server (Sandcastle) + Langfuse`）与自建编排器的真实维护痛点 | [ ] |
 | `088` | [Choosing Your Infrastructure（工厂基础设施选型练习）](./notes/088-choosing-your-infrastructure-工厂基础设施选型练习.md) | `02:48` | `🟢 看笔记即可` | 2 分 48 秒练习布题与技能开箱：通过 `npm run cherry-pick add-software-factory-skill` 拉入含 4 份“声明可能过时、须实时联网查验”选型指南的 `/software-factory`，用 `/grill-me` 附 `Ask one question at a time.` 按真实价格与用量拍板 5 槽位（暂不部署）；完整实战全在 `089` | [ ] |
 | `089` | [Choosing Your Infrastructure Solution（工厂基础设施选型实战解答）](./notes/089-choosing-your-infrastructure-solution-工厂基础设施选型实战解答.md) | `13:21` | `🔴 必看视频` | 高能 19 轮生产级选型实战：强纠偏加载 `/software-factory` 术语、拆透编排器 5 大生死题与实时核价、3 次关键人类否决 AI（Q3 选 `noSandbox()` + `waitForEvent` 防发版杀任务、Q5 选 Daytona 消额度、Q17 单建多仓工厂 `cohort-005-factory`），借 `OTEL_*` 直连 Langfuse Cloud 救回 `/retro` 轨迹，落盘 GitHub Spec `#16`；**跳看 `02:26–04:39`、`06:32–08:06`、`09:28–10:49`、`11:25–13:21`** | [ ] |
 | `090` | [Whiteboard Your Own Tasks（白板设计自定义工厂任务）](./notes/090-whiteboard-your-own-tasks-白板设计自定义工厂任务.md) | `04:31` | `🟢 看笔记即可` | 任务设计过渡课：钉死 `Task` / `Trigger` / `Run`（**永不原地等人类**）/ `Runner` 词汇，给出 5 色角色徽章 TLDraw 模板，并以 `Explore Tickets` 批量分组探索流示范“每节点标明动作 + 所属系统、用 `...` 截断下游常规流、脑内绑定 `089` 选定具体云栈”的白板法 | [ ] |
 | `091` | [Improve Codebase Architecture（定时自动改进代码架构）](./notes/091-improve-codebase-architecture-定时自动改进代码架构.md) | `01:48` | `🟢 看笔记即可` | 1 分 48 秒首道白板布题短片：引入编排器定时循环（Orchestrator Loops / Cron），要求设计每日自动运行 `/improve-codebase-architecture` 的任务流，聚焦落 Ticket 还是 PR、人工介入点与“先慢启动验刹车再踩油门”的调速变量；双方案实操解答全在 `092` | [ ] |
 | `092` | [Improve Codebase Architecture Solution（定时自动改进代码架构实战解答）](./notes/092-improve-codebase-architecture-solution-定时自动改进代码架构实战解答.md) | `05:48` | `🟡 按需跳看片段` | 双方案白板演进实战：保守流为定时 `/improve-codebase-architecture` 加装**专属标签查重 + 存量工单熔断（`>5` → 适配多候选调至 `>20`、周期调为每 2 天）**与三大调速旋钮；激进 `(no human)` 流现场暴露“同 Runner 内顺手做重重构跌进 Dumb Zone”硬伤；**跳看 `00:54–03:16`、`03:39–05:21`** | [ ] |
+| `093` | [The Ratchet（棘轮机制消除历史技术债）](./notes/093-the-ratchet-棘轮机制消除历史技术债.md) | `01:37` | `🟢 看笔记即可` | 白板设计布题短片：以仅检暂存文件的 `scripts/check-file-tokens.js`（5,000 Token 限制）引出业务 Agent 撞历史巨型文件的割裂痛点，定义 `Lint Rule Ratchet`（每日修 1 处违规开小 PR 单向拧紧全仓规则），并给出加速旋钮、去重、未审 PR 积压与简洁性 4 项约束 | [ ] |
+| `094` | [The Ratchet Solution（棘轮机制实战解答）](./notes/094-the-ratchet-solution-棘轮机制实战解答.md) | `04:06` | `🟢 看笔记即可` | 完整拆解 `Lint Rule Ratchet` 工厂架构：`ratchet` 标签兼顾 `>5` 在途 PR 熔断与去重；引入优于调高 Cron 的 `On merge, spawn another runner` 自适应拉式油门；以 `lint:all` / `lint:strict` 双桶加零失败自动开“规则毕业 PR”的条件分支实现代码库自我收紧（并对照官方 `EXAMPLE-TASKS.md` 文件级例外清单） | [ ] |
+| `095` | [The Morning Rebase（晨间自动 Rebase 任务）](./notes/095-the-morning-rebase-晨间自动Rebase任务.md) | `01:24` | `🟢 看笔记即可` | 白板设计布题短片：布置午夜自动变基所有 Open PR 的 `Auto-Rebase` 任务，抛出三大分布式架构考题——确定性脚本先于 Agent 试跑、区分普通冲突与已被主干替代（Superseded）的 PR、以及面对 100 条 PR 时的 1-to-N Runner 并发扇出 | [ ] |
+| `096` | [The Morning Rebase Solution（晨间自动 Rebase 实战解答）](./notes/096-the-morning-rebase-solution-晨间自动Rebase实战解答.md) | `05:44` | `🟢 看笔记即可` | 完整拆解 `Auto-Rebase` 工厂架构：午夜定时 + PR 打标双触发，Orchestrator 过滤 `unblocked` 过期 PR 并按 1 Runner/PR 扇出；先跑零 Token 确定性脚本再按需唤起 Agent，统一用 `--force-with-lease` 安全强推；遇不可解冲突或 Superseded PR 时同步在 Git Host 贴 `blocked` 并向 Ticket Tracker 建单斩断午夜死循环 | [ ] |
+| `097` | [The Slow-Query Monitor（慢查询监控工厂任务）](./notes/097-the-slow-query-monitor-慢查询监控工厂任务.md) | `01:19` | `🟢 看笔记即可` | 1 分 19 秒白板布题短片：将工厂输入首次拓展至外部生产监控源（数据库慢查询告警），在 `[Orchestrator] Receives an alert` 单节点起点下抛出核心抗压挑战——如何在触发频次完全不可控时防洪峰烧 Token、去重聚合并安全转化为索引/Schema 修复 PR；解答全在 `098` | [ ] |
+| `098` | [The Slow-Query Monitor Solution（慢查询监控实战解答）](./notes/098-the-slow-query-monitor-solution-慢查询监控实战解答.md) | `04:32` | `🟡 按需跳看片段` | 四步演进通用生产遥测自愈架构：否定 1:1 告警直推与自建队列，改用定时直拉第三方 API（如 PlanetScale，确立 Pull 优于 Push）→ 联合存量工单聚类去重并打 `mild`/`severe` 严重度标签 → 仅对无 PR 的 `SEVERE` 工单派发修复 Runner 并更新原工单；**跳看 `02:05–03:43`** | [ ] |
+| `099` | [Prototyping（工厂自动化原型生成）](./notes/099-prototyping-工厂自动化原型生成.md) | `01:52` | `🟢 看笔记即可` | 1 分 52 秒白板布题短片：将软件工厂从维护修 Bug 推向新功能创建，在探索流 `Complex` / `Simple` 下新增第三裁决分支 `If a prototype needed...`，抛出核心难题——如何围绕 Ticket Tracker 构建异步多轮原型迭代闭环，让非技术干系人直接参与打磨原型；解答全在 `100` | [ ] |
+| `100` | [Prototyping Solution（工厂自动化原型实战解答）](./notes/100-prototyping-solution-工厂自动化原型实战解答.md) | `04:37` | `🟡 按需跳看片段` | 打通多轮异步原型协同闭环：探索裁决与人工 `needs prototype` 双入口触发双态 Prototype Runner，落地带禁合标签的 Draft PR（自动预览部署）与后置工单评论，靠 `@agent` 追评携历史重入更新；确立“原型即高保真 Spec 绝不直合”及迭代环/双触发/工单即 UI 三大工厂法则；**跳看 `00:35–02:35`、`03:11–04:37`** | [ ] |
 
 ---
 
@@ -189,24 +201,24 @@
 - [x] `080` [Splitting Build From Review Solution（分离构建与审查实战解答）](./notes/080-splitting-build-from-review-solution-分离构建与审查实战解答.md) (`06:42` · `🔴 必看视频`)
 - [x] `081` [Retro A Run（对自主工厂运行做复盘）](./notes/081-retro-a-run-对自主工厂运行做复盘.md) (`01:55` · `🟢 看笔记即可`)
 - [x] `082` [Retro A Run Solution（自主工厂运行复盘实战解答）](./notes/082-retro-a-run-solution-自主工厂运行复盘实战解答.md) (`08:46` · `🔴 必看视频`)
-- [ ] `083` Explore Before You Commit
-- [ ] `084` Explore Before You Commit Solution
-- [ ] `085` Chaining The Whole Factory
-- [ ] `086` Chaining The Whole Factory Solution
+- [x] `083` [Explore Before You Commit（提交前先做自动探索）](./notes/083-explore-before-you-commit-提交前先做自动探索.md) (`05:02` · `🟢 看笔记即可`)
+- [x] `084` [Explore Before You Commit Solution（自动探索阶段实战解答）](./notes/084-explore-before-you-commit-solution-自动探索阶段实战解答.md) (`06:56` · `🟡 按需跳看片段`)
+- [x] `085` [Chaining The Whole Factory（串联整条软件工厂流水线）](./notes/085-chaining-the-whole-factory-串联整条软件工厂流水线.md) (`04:07` · `🟢 看笔记即可`)
+- [x] `086` [Chaining The Whole Factory Solution（串联整条软件工厂实战解答）](./notes/086-chaining-the-whole-factory-solution-串联整条软件工厂实战解答.md) (`04:51` · `🔴 必看视频`)
 - [x] `087` [What Infrastructure Do I Need（软件工厂基础设施五要素）](./notes/087-what-infrastructure-do-i-need-软件工厂基础设施五要素.md) (`08:42` · `🟢 看笔记即可`)
 - [x] `088` [Choosing Your Infrastructure（工厂基础设施选型练习）](./notes/088-choosing-your-infrastructure-工厂基础设施选型练习.md) (`02:48` · `🟢 看笔记即可`)
 - [x] `089` [Choosing Your Infrastructure Solution（工厂基础设施选型实战解答）](./notes/089-choosing-your-infrastructure-solution-工厂基础设施选型实战解答.md) (`13:21` · `🔴 必看视频`)
 - [x] `090` [Whiteboard Your Own Tasks（白板设计自定义工厂任务）](./notes/090-whiteboard-your-own-tasks-白板设计自定义工厂任务.md) (`04:31` · `🟢 看笔记即可`)
 - [x] `091` [Improve Codebase Architecture（定时自动改进代码架构）](./notes/091-improve-codebase-architecture-定时自动改进代码架构.md) (`01:48` · `🟢 看笔记即可`)
 - [x] `092` [Improve Codebase Architecture Solution（定时自动改进代码架构实战解答）](./notes/092-improve-codebase-architecture-solution-定时自动改进代码架构实战解答.md) (`05:48` · `🟡 按需跳看片段`)
-- [ ] `093` The Ratchet
-- [ ] `094` The Ratchet Solution
-- [ ] `095` The Morning Rebase
-- [ ] `096` The Morning Rebase Solution
-- [ ] `097` The Slow-Query Monitor
-- [ ] `098` The Slow-Query Monitor Solution
-- [ ] `099` Prototyping
-- [ ] `100` Prototyping Solution
+- [x] `093` [The Ratchet（棘轮机制消除历史技术债）](./notes/093-the-ratchet-棘轮机制消除历史技术债.md) (`01:37` · `🟢 看笔记即可`)
+- [x] `094` [The Ratchet Solution（棘轮机制实战解答）](./notes/094-the-ratchet-solution-棘轮机制实战解答.md) (`04:06` · `🟢 看笔记即可`)
+- [x] `095` [The Morning Rebase（晨间自动 Rebase 任务）](./notes/095-the-morning-rebase-晨间自动Rebase任务.md) (`01:24` · `🟢 看笔记即可`)
+- [x] `096` [The Morning Rebase Solution（晨间自动 Rebase 实战解答）](./notes/096-the-morning-rebase-solution-晨间自动Rebase实战解答.md) (`05:44` · `🟢 看笔记即可`)
+- [x] `097` [The Slow-Query Monitor（慢查询监控工厂任务）](./notes/097-the-slow-query-monitor-慢查询监控工厂任务.md) (`01:19` · `🟢 看笔记即可`)
+- [x] `098` [The Slow-Query Monitor Solution（慢查询监控实战解答）](./notes/098-the-slow-query-monitor-solution-慢查询监控实战解答.md) (`04:32` · `🟡 按需跳看片段`)
+- [x] `099` [Prototyping（工厂自动化原型生成）](./notes/099-prototyping-工厂自动化原型生成.md) (`01:52` · `🟢 看笔记即可`)
+- [x] `100` [Prototyping Solution（工厂自动化原型实战解答）](./notes/100-prototyping-solution-工厂自动化原型实战解答.md) (`04:37` · `🟡 按需跳看片段`)
 - [ ] `101` Implement Spec
 - [ ] `102` Implement Spec Solution
 - [ ] `103` Wrapping Up
