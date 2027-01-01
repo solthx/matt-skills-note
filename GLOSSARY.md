@@ -37,6 +37,31 @@
 | **Wizard（交互式配置向导）** | 由 model-invoked `wizard` Skill 基于固定只读库 `template.sh` 生成的交互式 Bash 脚本（默认阅后即焚），在本地独立终端打开浏览器 URL、指引点击、盲输入采集凭据并幂等写入 `.env` 或 GitHub Secrets，实现密钥不进 LLM 上下文。 | `Setup Doc`, 在聊天框倒操作清单 | [027](./notes/027-task-ticket-任务型工单与Wizard技能.md) |
 | **Model-Invoked Skill（模型自主调用技能）** | 未设置 `disable-model-invocation: true` 的 Skill（如 `wizard`），既可用户显式调用，也能由 Agent 根据 `description` 触发词与负面边界约束（`Don't invoke this for ...`）在合适时机自主唤起。 | `Slash-only Command` | [027](./notes/027-task-ticket-任务型工单与Wizard技能.md) |
 | **Secret-Free Verification（零泄露配置验活）** | 人工配完 `.env` 后，由 Agent 不读取/不打印明文进上下文，通过本地脚本实际解析密钥格式、真实请求外部 API 并配假 Key 负对照（`200` vs `401`）验活，专抓如 PTY `4,095` 字符静默截断等隐蔽配置缺陷。 | `cat .env` 直接打印核对 | [028](./notes/028-task-ticket-solution-任务型工单实战解答.md) |
+| **Primary Source（一手证据源）** | 相对于容易失真的二手文字总结，保留在独立抛弃分支（`prototype/<name>` 或 `research/<name>`）上永不合并 `main` 也不删除的可运行原型或原始调研报告，供下游实施 Agent 通过 Context Pointer 随时查阅复用。 | `Archive`, 阅后即删原型代码 | [029](./notes/029-prototype-ticket-原型工单.md) |
+| **Throwaway Prototype（一次性验证原型）** | 为回答单一明确设计或技术问题而编写的非生产代码：跳过单测、防御性打磨与过度抽象，显式呈现关键状态；结论入主线与地图，代码留在 `prototype/<name>` 隔离分支永不合入 `main`。 | `MVP`, `First Draft`, `Sales Demo` | [029](./notes/029-prototype-ticket-原型工单.md) |
+| **Sub-shape A（宿主页面嵌入原型）** | `prototype/UI.md` 首选形态：通过 `?variant=` 与悬浮底部切换栏将 3–5 个结构级差异的 UI 变体直接挂载到现有真实业务页面，借助真实侧边栏、数据与密度评审设计，避免真空路由失真。 | `Blank Sandbox Route`（仅作无宿主时的 Sub-shape B 兜底） | [032](./notes/032-finish-the-map-solution-完成Wayfinder地图实战解答.md) |
+| **Fidelity Drop（主动保真度降维）** | 当高保真 UI 原型已锁定布局与交互主干、仅剩纯策略抉择（如历史通知留存窗口）时，果断从耗 Token 的代码原型切回几十秒即可拍板的低保真纯文本多选项讨论。 | 纯逻辑问题仍继续烧 Token 改原型代码 | [032](./notes/032-finish-the-map-solution-完成Wayfinder地图实战解答.md) |
+| **Decision Exhaustion（决策疲劳）** | 在多轮冗长 Grilling 中因 Agent 单次抛出过多长段落提问导致人类注意力过载、倾向机械点“同意”的风险；需通过限制每轮问题数量/篇幅或降低模型推理冗长度加以缓解。 | 无脑连点 `I agree` 跳过审查 | [032](./notes/032-finish-the-map-solution-完成Wayfinder地图实战解答.md) |
+| **Spec (Specification)** | 跨会话开发的单一决策快照（由 `/to-spec` 无追问综合生成），记录问题、方案、用户故事、测试 Seam 与 Out of Scope；交付后即用即弃，长期规则沉入 `GLOSSARY.md` 与 ADR。 | `PRD`（v1.1 前旧名 `/to-prd`）, `Living Doc` | [033](./notes/033-spec-to-implement-从Spec到实现.md) |
+| **Tracer Bullet Ticket（曳光弹工单）** | 贯穿全技术层（Schema、API、UI、测试）的窄而完整的功能切片，体量适配单次干净会话且完成后即可独立演示验证，每张票显式声明其阻塞边。 | `Horizontal Slice`, `Layer-by-layer Task` | [033](./notes/033-spec-to-implement-从Spec到实现.md) |
+| **Context Pointers（上下文指针）** | 编排器与子 Agent 之间传递的轻量引用（Spec/工单编号、共享探索笔记路径、原型分支名、前置 Commit），替代大段粘贴以保持各会话窗口精简。 | `Copy-paste Summary` | [033](./notes/033-spec-to-implement-从Spec到实现.md) |
+| **Task Graph & Blocking Edges（任务图与阻塞边）** | `/to-tickets` 为实现工单声明的 DAG 依赖边，使 `/implement-spec` 动态计算 Frontier 并行调度，而非按列表序号串行执行。 | `Flat Checklist`, `Linear Step List` | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
+| **Integration Branch（集成分支）** | `/implement-spec` 为整份 Spec 创建的单一汇总分支；各 Implementer 子 Agent 在独立 git worktree 内以 TDD 完成后快进合入此分支，最后统一运行双轴 `code-review`。 | `Direct to main` | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
+| **Seam（测试接缝）** | 隔离外部副作用或核心边界的接口切口（如 Server `Notifications` Port + Knock/Fake/No-op 适配）；在 `/to-spec` 落笔前先由人敲定最少且尽可能高层的 Seam，供后续 `/tdd` 与 `/code-review` 锚定。 | `Mock Everywhere`, `Implementation Detail Test` | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
+| **Prefactoring（前置重构）** | 遵循 "Make the change easy, then make the easy change"，排在首条功能切片之前、严格不改变外部行为的独立代码整理工单。 | `Big Bang Refactor`, `Mixing refactor into feature` | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
+| **Hill-Climbing Loop（爬山调试闭环）** | 向 Agent 同时提供完整报错真相与安全可反复执行的验证按钮（如幂等开发态脚本/`curl`），使其在「执行 → 读错 → 修正 → 重跑」中自动收敛到可用解。 | `Human Copy-Paste Relay` | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
+| **Mixed-Fidelity Strategy（混合保真度策略）** | 对高歧义核心交互投入高保真原型与精细人工反馈（如通知铃铛 Popover 变体 A2），对常规局部（如 `/settings` 开关卡片）保持低保真文字约束以释放 Agent 创造力。 | `Uniform High Fidelity`, `Prototyping Everything` | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
+| **One-Shot / Ship First（一杆交付 / 先写再对齐）** | 面向极小 diff（审查极快、错位重来成本趋近于零，如改样式/文案/图标/修单测）的零前置对齐模式：直接让 Agent 产出代码，看到 diff 后再校准。 | `Vibe Coding`, `Grilling Tiny Diffs` | [035](./notes/035-grill-vs-wayfinder-vs-ship-first-三种模式选型决策.md) |
+| **Escape Hatch（逃生舱机制）** | `/wayfinder` 在日常工作流中的定位：不作默认入口，而是单会话 `/grill-with-docs` 滑向 Dumb Zone 或迷雾超预期时的平滑升级通道。 | `Default Entry Point` | [035](./notes/035-grill-vs-wayfinder-vs-ship-first-三种模式选型决策.md) |
+| **Automated Checks（自动化确定性检查）** | 三层质量刹车的最底层，通过单元测试、类型检查、Linter 等确定性脚本校验代码质量；仅消耗 CPU 周期、不消耗 Token，可高密度堆叠。 | `Automated Review`（不要与 LLM 评审混为一谈） | [036](./notes/036-the-three-kinds-of-review-三种代码评审层级.md) |
+| **Automated Review（自动化智能评审）** | 三层质量刹车的中间层，采用 LLM-as-a-Judge 模式在干净上下文中用独立 Agent 审阅 Diff（如 `/code-review`），以低 Token 成本在人类介入前拦下规范与 Spec 偏差。 | `CI Lint`, `Static Analysis` | [036](./notes/036-the-three-kinds-of-review-三种代码评审层级.md) |
+| **Human Review（人类评审）** | 三层质量刹车的顶层，由人类工程师按可逆性与风险优先级把关代码，并将高频发现反向沉淀回 Automated Review 规则与 Automated Checks。 | 无差别逐行精读所有 AI PR | [036](./notes/036-the-three-kinds-of-review-三种代码评审层级.md) |
+| **One-Way Door / Two-Way Door（单向门 / 双向门）** | 源自 AWS 的 PR 变更可逆性判定：双向门可低成本回滚；单向门涉及数据丢失、成本、安全隐私、不可撤回外部动作（如群发邮件）、公共库破坏性变更或已承载用户数据的数据库迁移。 | 笼统的“高危/低危” | [037](./notes/037-the-pr-skill-PR技能设计与合并风险评估.md) |
+| **Blast Radius（爆炸半径）** | 与 Door 类型正交的合并风险维度，评估变更出错后会波及多大系统/用户面及连锁后果（如隐私泄露、布局偏移、下游消费者崩溃），与 Door 组合决定 Human Review 优先级。 | `Door Type`（可逆性 ≠ 影响范围） | [037](./notes/037-the-pr-skill-PR技能设计与合并风险评估.md) |
+| **Diff-Sketch（结构化差异草图）** | 借鉴 Humanlayer `show-me` 的最小可视化表达法：用带 `+`/`-` 的组件树、文件树、调用栈、伪代码或 Schema 摘要呈现 PR 骨架，让审阅者在开原始 Diff 前秒懂变更意图。 | 长篇散文摘要, 贴原始 `git diff` | [037](./notes/037-the-pr-skill-PR技能设计与合并风险评估.md) |
+| **Two-Axis Code Review（双轴代码审查）** | `/code-review` 的并行审查架构：同时派生互不污染上下文的 **Standards（是否写合规）** 与 **Spec（是否符合需求）** 两个子 Agent，分轴汇报且严禁跨轴合并重排。 | 单轴综合打分 Review | [040](./notes/040-the-code-review-skill-双轴代码审查技能.md) |
+| **CODING_STANDARDS.md** | 专供 `/code-review`（Standards 轴）读取的仓库代码规范文档，刻意对 `/implement` 隐藏以落实“`/implement` 靠 `AGENTS.md` 先跑通，`/code-review` 靠 `CODING_STANDARDS.md` 再打磨”。 | 把全部代码风格规则塞进 `AGENTS.md` | [040](./notes/040-the-code-review-skill-双轴代码审查技能.md) |
+| **Smell Baseline（代码坏味道基线）** | `code-review/SKILL.md` 内置的 12 条 Martin Fowler 代码坏味道清单（源自 *Refactoring* 第 3 章），作为仓库规范的下层兜底；仓库显式规范永远覆盖基线，且 Smell 仅为启发式判断。 | 硬性规范违规（Hard Violation） | [040](./notes/040-the-code-review-skill-双轴代码审查技能.md) |
 ---
 
 ## 二、课程实战项目（Cadence）领域词汇速查
@@ -65,3 +90,8 @@
 | **Notification Feed** | 用户在 Cadence 应用内部查看所有 `Notification` 的入口与界面区域。 | `Inbox`, `Activity feed` | [022](./notes/022-chart-the-map-solution-绘制Wayfinder地图实战解答.md) |
 | **Discussion Question** | 除该课程所属 `Instructor` 之外的任何人在某课节下发表的顶层评论（加前缀限定以防与未来 Quiz Question 撞词）。 | `Question`（裸词）, `Comment` | [024](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) |
 | **Discussion Reply** | 对某条 `Discussion Question` 发表的回复（当前代码架构仅支持一层深度）。 | `Reply`（裸词）, `Answer` | [024](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) |
+| **Seen vs Read（通知已看 vs 已读）** | Cadence `Notification Feed`（基于 Knock）的正交双状态：`seen` 表示打开铃铛弹层即清零红点角标（`unseen_count`），`read` 表示点击或勾选具体通知后消除蓝点并扣减 `unread_count`。 | 混用 `seen` 与 `read` | [030](./notes/030-prototype-ticket-solution-原型工单实战解答.md) |
+| **Notification Preference Category（通知偏好类别）** | Cadence `/settings` 中的 6 大 `category × channel` 偏好开关（按用户实际能力动态显隐，v1 仅用 `in_app_feed`，除 `Enrollments` 外默认全开，服务端采用读后合并写入防整块覆盖）。 | 按静态 Role 枚举写死开关或整块覆写偏好集 | [032](./notes/032-finish-the-map-solution-完成Wayfinder地图实战解答.md) |
+| **Discussion Question / Discussion Reply** | Cadence 课程讨论区的提问与回复；新提问通知课程 `Instructor`（讲师本人发帖除外），新回复仅通知原提问者（作者自回除外），评论删除时对应 Notification 同步归档消失。 | `Comment`（不区分提问/回复触发规则的泛称） | [034](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) |
+| **Bookmark** | `Student` 对单个 `Lesson` 的收藏标记（每名学员每节课至多一个），汇总展示在 `/saved` 页面。 | `Favorite`, `Star` | [039](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) |
+| **Note** | `Student` 针对单个 `Lesson` 撰写的个人学习笔记（每名学员每节课至多一条，清空正文即删除），严格私密归属撰写学员本人，讲师不可查看。 | `Comment`, 公开备注 | [039](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) |

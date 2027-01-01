@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **16 / 97** 个已上传视频（`🔴 必看视频`: 3 ｜ `🟡 按需跳看片段`: 5 ｜ `🟢 看笔记即可`: 8；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **28 / 97** 个已上传视频（`🔴 必看视频`: 5 ｜ `🟡 按需跳看片段`: 7 ｜ `🟢 看笔记即可`: 16；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（16 篇）
+## 📚 已完成笔记速查表（28 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -40,6 +40,18 @@
 | `026` | [Grilling Ticket 2 Solution（拷问决策工单 2 实战解答）](./notes/026-grilling-ticket-2-solution-拷问决策工单2实战解答.md) | `03:23` | `🟡 按需跳看片段` | 以「错位保真度」拒绝纸面锁死 Knock、延后隐藏的 Firebase/Email 注册、拆分 4 条硬验收标准的原型票 `#21`（Courier 兜底）并动态扩图至 `4 / 9`；**跳看 `00:09–03:23`** 感受 Prototypemaxxing 扩图 | [ ] |
 | `027` | [Task Ticket（任务型工单与 Wizard 技能）](./notes/027-task-ticket-任务型工单与Wizard技能.md) | `01:34` | `🟢 看笔记即可` | 1 分半练习与新技能简介：明确 `wayfinder:task` 仅用于解除决策阻塞（`#17` 配 Knock 密钥），引入 model-invoked `wizard` Skill（固定 `template.sh` 库），并强调严禁在 Claude Code `!` 模式下跑交互脚本；实操见 `028` | [ ] |
 | `028` | [Task Ticket Solution（任务型工单实战解答）](./notes/028-task-ticket-solution-任务型工单实战解答.md) | `05:11` | `🔴 必看视频` | 高密度 `wizard` 现场实战：Agent 自主唤起向导并查 Knock 文档防编造、本地独立终端实现密钥零进上下文；零泄露验活一枪抓出 **Linux PTY 4,095 字符静默截断 Base64 RSA 私钥**暗坑并真签 Token 联调闭环 | [ ] |
+| `029` | [Prototype Ticket（原型工单）](./notes/029-prototype-ticket-原型工单.md) | `01:49` | `🟢 看笔记即可` | 1 分 49 秒作业布置短片：拆解 `#21` 验证 Knock 的 4 条硬验收标准（失败退回 Courier），确立原型“决策全落地才结案”及脱离 `main` 的分支隔离 Primary Source 模型；实操全在 `030`，可直接跳过原片 | [ ] |
+| `030` | [Prototype Ticket Solution（原型工单实战解答）](./notes/030-prototype-ticket-solution-原型工单实战解答.md) | `11:28` | `🟡 按需跳看片段` | Knock 技术探针实战：真调 API 抓出未 Commit `categories: []` 并证伪 Tenant 默认偏好、架构转向 Cadence 用户同步写偏好，交互 QA 揭开 `seen ≠ read` 与 `422` 坑，在 `107k` Token 将 5 条排雷清单写回 `#21`；**跳看 `05:26–07:03` & `07:35–09:38`** | [ ] |
+| `031` | [Finish The Map（完成 Wayfinder 地图）](./notes/031-finish-the-map-完成Wayfinder地图.md) | `00:55` | `🟢 看笔记即可` | 55 秒收官衔接短片：清点 `#12` 地图 `6 / 9` 进度与剩余 3 票（`#18`/`#19`/`#20`［被 `#18` 阻塞］），强调先跑 `npm run reset` 清净原型残留且必须扫空 `Not yet specified` 迷雾才算完图；实操全在 `032` | [ ] |
+| `032` | [Finish The Map Solution（完成 Wayfinder 地图实战解答）](./notes/032-finish-the-map-solution-完成Wayfinder地图实战解答.md) | `11:55` | `🔴 必看视频` | Wayfinder 压轴收官：4 场独立会话连破 `#18`（砍 v1 邮件/推送并修订 `#15` 新增第 8 条通知）、`#19`（`UI.md` Sub-shape A 多变体 + `Seed 100` 压测 + 21 秒主动降维文字定案）、`#20`（强加防供应商锁死接口护栏）与终局 10 问清零迷雾，达成 `10 / 10` 零迷雾交接 `/to-spec` | [ ] |
+| `033` | [Spec → Implement（从 Spec 到实现）](./notes/033-spec-to-implement-从Spec到实现.md) | `00:52` | `🟢 看笔记即可` | 52 秒练习布置短片：明确 Wayfinder 10/10 结案后的交接链路（`/clear` → `/to-spec #12` → 同窗口 `/to-tickets` → `/clear` → `/implement-spec`）与互链上下文图谱原理，直接跳看 `034` | [ ] |
+| `034` | [Spec → Implement Solution（从 Spec 到实现实战解答）](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) | `11:39` | `🔴 必看视频` | 模块 2 巅峰实战复盘：61 条用户故事 Spec `#23`、手压 `12→8` 纵向并发票、2 小时无人值守 5 路 Worktree + 双轴 `/code-review` 抓 15 处真问题；**高能必看 `05:18–09:18`**：`/compact` 甩噪、推翻手动 Wizard 写单真相源 API 脚本 + `/writing-for-agents` Skill，放权 Agent 爬山打通 8 个 Knock Workflow | [ ] |
+| `035` | [Grill vs Wayfinder vs Ship First（三种模式选型决策）](./notes/035-grill-vs-wayfinder-vs-ship-first-三种模式选型决策.md) | `03:15` | `🟢 看笔记即可` | 模块 2 终极选型决策树：开局只需二选一（极小 diff 直接 One-Shot 先写再看 diff 对齐，其余一律 `/grill-with-docs` 起手）；因升级无痛、降级昂贵，绝不默认开 `/wayfinder`，只作撞进 Dumb Zone 或迷雾失控时的逃生舱 | [ ] |
+| `036` | [The Three Kinds Of Review（三种代码评审层级）](./notes/036-the-three-kinds-of-review-三种代码评审层级.md) | `02:11` | `🟢 看笔记即可` | 模块 3 开篇定调：无刹车的 Software Factory 只会沦为 Massive Slop Cannon；拆解 **Automated Checks（烧 CPU）→ Automated Review（LLM-as-a-Judge 烧 Token）→ Human Review（烧注意力）** 三层防线，开启“优化人工评审 → 反哺自动化评审”正循环 | [ ] |
+| `037` | [The PR Skill（PR 技能设计与合并风险评估）](./notes/037-the-pr-skill-PR技能设计与合并风险评估.md) | `06:45` | `🟢 看笔记即可` | 围绕 Human Review 的 **Speed × Priority** 双轴设计 model-invoked `pr` Skill：移植 `show-me` 视觉草图（`Summary`）+ S/A 级 `Before/After` 举证（`Evidence`）+ AWS 单/双向门 × Blast Radius（`Merge Danger`），明确自动防线过硬时小半径双向门可免人工精审 | [ ] |
+| `038` | [Running The PR Skill（运行 PR 技能练习）](./notes/038-running-the-pr-skill-运行PR技能练习.md) | `01:56` | `🟢 看笔记即可` | 2 分钟练习布置短片：运行 `npm run create-pr seed-bookmarks-notes-diff` 生成 `+2,314 -2` 无正文 Draft PR `#34`，测试不手敲 `/pr` 自动命中 `pr` Skill 并按四维度评估与魔改模板；实操结果全在 `039` | [ ] |
+| `039` | [Running The PR Skill Solution（运行 PR 技能实战解答）](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) | `03:13` | `🟡 按需跳看片段` | 仅耗 `34.1k`（3% 上下文）自动跑完 `pr` Skill，靠对照 `GLOSSARY.md` 一枪揪出讲师越权看学员私密 Note、纯加表迁移仍属单向门、N+1、外键锁死、零新测试与撒谎注释；**跳看 `00:00–00:35` 与 `01:45–03:13`** 体会“烂代码先打回 Automated Review”的分诊术 | [ ] |
+| `040` | [The /code-review Skill（双轴代码审查技能）](./notes/040-the-code-review-skill-双轴代码审查技能.md) | `03:12` | `🟢 看笔记即可` | 拆解 `/code-review` 双轴并行子 Agent（**Standards 规范轴 + Spec 需求轴**）与反直觉指令分家——`/implement → AGENTS.md`（make it work）vs `/code-review → CODING_STANDARDS.md`（make it good）；附官方 12 条 Fowler Smell 基线、撞名冲突与递归雪崩避坑 | [ ] |
 
 ---
 
@@ -67,20 +79,20 @@
 - [x] `026` [Grilling Ticket 2 Solution（拷问决策工单 2 实战解答）](./notes/026-grilling-ticket-2-solution-拷问决策工单2实战解答.md) (`03:23` · `🟡 按需跳看片段`)
 - [x] `027` [Task Ticket（任务型工单与 Wizard 技能）](./notes/027-task-ticket-任务型工单与Wizard技能.md) (`01:34` · `🟢 看笔记即可`)
 - [x] `028` [Task Ticket Solution（任务型工单实战解答）](./notes/028-task-ticket-solution-任务型工单实战解答.md) (`05:11` · `🔴 必看视频`)
-- [ ] `029` Prototype Ticket
-- [ ] `030` Prototype Ticket Solution
-- [ ] `031` Finish The Map
-- [ ] `032` Finish The Map Solution
-- [ ] `033` Spec → Implement
-- [ ] `034` Spec → Implement Solution
-- [ ] `035` Grill vs Wayfinder vs Ship First
+- [x] `029` [Prototype Ticket（原型工单）](./notes/029-prototype-ticket-原型工单.md) (`01:49` · `🟢 看笔记即可`)
+- [x] `030` [Prototype Ticket Solution（原型工单实战解答）](./notes/030-prototype-ticket-solution-原型工单实战解答.md) (`11:28` · `🟡 按需跳看片段`)
+- [x] `031` [Finish The Map（完成 Wayfinder 地图）](./notes/031-finish-the-map-完成Wayfinder地图.md) (`00:55` · `🟢 看笔记即可`)
+- [x] `032` [Finish The Map Solution（完成 Wayfinder 地图实战解答）](./notes/032-finish-the-map-solution-完成Wayfinder地图实战解答.md) (`11:55` · `🔴 必看视频`)
+- [x] `033` [Spec → Implement（从 Spec 到实现）](./notes/033-spec-to-implement-从Spec到实现.md) (`00:52` · `🟢 看笔记即可`)
+- [x] `034` [Spec → Implement Solution（从 Spec 到实现实战解答）](./notes/034-spec-to-implement-solution-从Spec到实现实战解答.md) (`11:39` · `🔴 必看视频`)
+- [x] `035` [Grill vs Wayfinder vs Ship First（三种模式选型决策）](./notes/035-grill-vs-wayfinder-vs-ship-first-三种模式选型决策.md) (`03:15` · `🟢 看笔记即可`)
 
 ### 模块 3：评审体系、`/pr`、`/code-review` 与 `/retro`（`036–045`）
-- [ ] `036` The Three Kinds Of Review
-- [ ] `037` The PR Skill
-- [ ] `038` Running The PR Skill
-- [ ] `039` Running The PR Skill Solution
-- [ ] `040` The _code-review Skill
+- [x] `036` [The Three Kinds Of Review（三种代码评审层级）](./notes/036-the-three-kinds-of-review-三种代码评审层级.md) (`02:11` · `🟢 看笔记即可`)
+- [x] `037` [The PR Skill（PR 技能设计与合并风险评估）](./notes/037-the-pr-skill-PR技能设计与合并风险评估.md) (`06:45` · `🟢 看笔记即可`)
+- [x] `038` [Running The PR Skill（运行 PR 技能练习）](./notes/038-running-the-pr-skill-运行PR技能练习.md) (`01:56` · `🟢 看笔记即可`)
+- [x] `039` [Running The PR Skill Solution（运行 PR 技能实战解答）](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) (`03:13` · `🟡 按需跳看片段`)
+- [x] `040` [The /code-review Skill（双轴代码审查技能）](./notes/040-the-code-review-skill-双轴代码审查技能.md) (`03:12` · `🟢 看笔记即可`)
 - [ ] `041` Testing Out The Code Review Skill
 - [ ] `042` Testing Out The Code Review Skill Solution
 - [ ] `043` Why Retro
