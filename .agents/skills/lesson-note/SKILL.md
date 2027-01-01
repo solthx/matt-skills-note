@@ -61,7 +61,7 @@ python3 .agents/skills/lesson-note/scripts/extract-media.py \
 1. 根据本课涉及的 Skills，用 `gh api` 读取 `mattpocock/skills` 对应最新 `SKILL.md`、`docs/` 或格式规范（如 `GLOSSARY-FORMAT.md`、`ADR-FORMAT.md`）。
 2. 严格按根目录 [TEMPLATE.md](../../../TEMPLATE.md) 撰写深度延伸版中文笔记（阅读耗时 5–10 分钟）：
    - 保留英文核心术语原文，中文表达干练偏技术博客风格；
-   - 必须包含全部 8 个标准模块：顶部元信息、观看建议与评语（含精确时间戳）、核心脉络与深度拆解、关键代码/Prompt 对比（含最新官方源码对照）、本课中英术语对照、核心 Takeaways 与可复用操作清单、批判性思考与时效性提醒、延伸参考。
+   - 必须包含全部 9 个标准模块：顶部元信息、观看建议与评语（含精确时间戳）、**⚡ 无损精华总结（替代看视频版，确保没时间看原片的人 60–90 秒内拿到与看视频等价的全部核心信息量）**、核心脉络与深度拆解、关键代码/Prompt 对比（含最新官方源码对照）、本课中英术语对照、核心 Takeaways 与可复用操作清单、批判性思考与时效性提醒、延伸参考。
 3. 文件命名规范（中英文混合）：
    ```text
    notes/NNN-<kebab-case-english-title>-<简短中文标题>.md

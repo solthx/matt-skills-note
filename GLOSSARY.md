@@ -19,6 +19,15 @@
 | **Scenario Testing（具名场景测试）** | 当人机沟通发涩（Crunchy）时，立即暂停抽象讨论，构造 4–6 个带具名角色（如 Priya / Liam / Ben）的具体边界情节压测规则，逼出概念缺口与代码 Bug。 | 泛泛举例 | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
 | **Ubiquitous Language（通用语言）** | 开发者、领域专家、代码符号、测试与 Coding Agent 共同遵守的唯一精确词汇表（承载文件为 `GLOSSARY.md`）。 | `CONTEXT.md`（v1.3.0 前旧名） | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
 
+| **ADR Pruning（ADR 修剪）** | 定期对照真实代码与三门槛审计 `docs/adr/`，直接删除不达标或已过时文件；被推翻的真实决策写入新 ADR 的 `Considered Options` 后删旧文件，避免 `Deprecated` 文件误导 Agent。 | `Status: Deprecated` 留档堆砌 | [016](./notes/016-pruning-adrs-精简ADR.md) |
+| **GLOSSARY-MAP.md** | 多限界上下文仓库根目录的导航索引文件，声明各子域独立 `GLOSSARY.md` 路径与上下文交互关系，仅在单表修剪干净后仍有合法同名异义时启用。 | `CONTEXT-MAP.md`（v1.3.0 前旧名） | [018](./notes/018-qa-domain-language-领域语言答疑.md) |
+| **Dumb Zone（愚蠢区）** | 单次会话上下文膨胀越过经验阈值（课程图示 `150k` tokens）后模型推理显著退化的区域；规划会话因每轮皆含高价值决策，无法靠 Compaction 压缩自救。 | 盲信标称最大上下文窗口 | [019](./notes/019-the-limits-of-one-session-单次会话的上下文极限.md) |
+| **Fidelity Spectrum（保真度光谱）** | 源自 *Shape Up* 的 5 级规划投入阶梯：`Discussion` → `Breadboards` → `Wireframes` → `Prototyping` → `Working Code`；Agent 让原型廉价化，推动规划向 `Prototyping` 跃升。 | `Planmaxxing`（纯纸面过度规划） | [019](./notes/019-the-limits-of-one-session-单次会话的上下文极限.md) |
+| **Wayfinder Map** | 挂在 Issue Tracker 上带 `wayfinder:map` 标签的单一父 Issue，作为跨会话规划的低分辨率索引（Index, not a store），只存目的地、一句话决策摘要与迷雾区，不堆砌正文详情。 | `Decision Map`（v1.1 前旧名）, `Store` | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
+| **Decision Ticket** | Wayfinder Map 的子 Issue（体量匹配单个 `100K` token 会话），提出待解问题并以决策结案（分 `Grilling`/`Prototype`/`Research`/`Task` 四类），绝非产品施工切片。 | `Implementation Ticket`, `ready-for-agent` | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
+| **Fog of War（战争迷雾）** | Map `Not yet specified` 区中记录的范围内、但尚无法清晰表述成票的未知区域；随上游决策落地逐步“毕业”转化为新 Ticket，直至通向 Destination。 | `Backlog`, `Out of scope` | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
+| **Frontier（前沿）** | Wayfinder Map 中处于 Open + Unblocked + Unclaimed 状态的子票集合，代表当前“已知世界的边缘”，会话动手前须先 Assign 认领作为并发锁。 | 全部 Open Issues | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
+| **HITL / AFK** | 区分必须人类实时对话拍板（Human-in-the-Loop：`Grilling`、`Prototype`，严禁 Agent 自问自答）与 Agent 独立后台推进（Away From Keyboard：`Research` 子 Agent、自动 `Task`）的调度模式。 | 让 Agent 替人类回答 HITL 票 | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
 ---
 
 ## 二、课程实战项目（Cadence）领域词汇速查

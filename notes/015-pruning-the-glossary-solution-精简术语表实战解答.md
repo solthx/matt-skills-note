@@ -33,6 +33,22 @@
 
 ---
 
+## ⚡ 无损精华总结（替代看视频版）
+
+> **适合人群**：没时间看原视频的读者——花 90 秒读完这一节，即可拿走这 8 分钟实战课的全部核心信息量。
+
+- **背景与要解决的问题**：接上一课预埋的 113 行膨胀版 `GLOSSARY.md`，Matt 现场演示如何用一句大白话启动 `/grill-with-docs` 把术语表修剪干净并同步对齐全仓代码与 ADR。
+- **核心观点与判断法则**：
+  1. **一刀切掉 9 条垃圾词条 + 杂物抽屉**：删掉数据库表/字段（`Refunds table` 甚至描述错事实、`refunded_at`、`resolved_by_user_id`）、组件路由（`RefundRequestCard`）、通用技术词（`Button`、`Component`、`cwd`、`Loader`）和 URL 路由词（`Slug`），并消灭 `### Other terms` 垃圾堆。
+  2. **绝不在 Glossary 写死可调数值**：`Watch Limit` 原写“两小时”，但 `refund-rules.ts` 早已改成“一小时”——术语表只定义概念本身，数值永远以代码为准。
+  3. **用代码纠偏臆造定义，用 UI 存在性决定保留**：`Lapsed` 原被错写成“未激活的 Enrollment”（代码里根本无此状态），查 `enrollments.ts` 修正为“失去 `Enrollment` 但保留进度的学员”，因讲师花名册 UI 有此徽章而保留。
+  4. **命名 50/50 时用代码存量频次拍板**：Matt 差点批准把全仓 `Student` 改成 `Learner`（23 文件 112 处 + DB Enum），临门刹车反问 `learner` 出现几次——查出 **`8` vs `180`** 后当场翻盘保住 `Student`，只改 8 处 `learner`。
+  5. **Agent 时代的“零破窗”哲学**：将 `013` 留下的笨拙短语 `"place on a course"` 正式扶正为 `Enrollment`，并推翻 Claude“别动历史 ADR”的保守建议，顺手把注释、测试、UI 提示和 ADR `0002`/`0004` 文件名一并改齐（402 个测试全绿）。
+- **关键实战回放**：`/grill-with-docs` 一句话起手 → 逐条拍板 Q1–Q7 删 9 词、修 `Watch Limit`/`Lapsed`、扶正 `Enrollment` → Q8 临门刹车查 `8 vs 180` 翻盘改回 `Student` → 推翻 Q9 强制同步改历史 ADR 正文与文件名 + 注释测试 → 402 测试全绿 commit & push。
+- **最容易漏掉的隐形细节**：关于 `Slug` 的取舍边界——Matt 的原则是让 Glossary **尽可能短**，只有当某个技术词在 UI 或业务规则上真正长出专属逻辑和 Bug 时，才值得把它请进领域术语表。
+
+---
+
 ## 🧠 核心脉络与深度拆解
 
 ### 1. 一句大白话起手，把“挑刺”交给 `/grill-with-docs`（`00:00–00:12`）

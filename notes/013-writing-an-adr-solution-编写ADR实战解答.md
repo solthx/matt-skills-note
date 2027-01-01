@@ -36,6 +36,22 @@
 
 ---
 
+## ⚡ 无损精华总结（替代看视频版）
+
+> **适合人群**：没时间看原视频的读者——花 90 秒读完这一节，即可拿走这 13 分钟视频的全部核心信息量。
+
+- **背景与要解决的问题**：在 Cadence 课程平台里新增「管理员审批 `Open Refund Request`」后台页面，且必须敲定何时回收课程访问权、是否删进度、团队购票退款怎么处理，并把关键决策沉淀为 `GLOSSARY.md` 与 `docs/adr/`。
+- **核心观点与判断法则**：
+  1. **用 `GLOSSARY.md` + 代码交叉核对，在写代码前先抓 Bug**：Claude 仅靠读代码和术语表，当场挖出 4 个隐蔽坑——服务端 `courses.$slug.refund.ts` 漏了 50% 进度校验（可 `curl` 绕过）、`Admin` 一词在 `UserRole.Admin` 与 `TeamMemberRole.Admin` 上冲突、代码里把同一概念混叫 `coupon`/`seat`/`team licence`、以及退款默认挂在“最新一笔购买”导致先自购后团购的人会退错单。
+  2. **泛化名词双边限定**：遇到 `Admin` 歧义，不要保留裸词 `Admin` 配 `Team Admin`，而要双边加前缀变成 `Platform Admin` 与 `Team Admin`，并在 `_Avoid_` 里显式封杀裸词 `Admin` 和 `the team`。
+  3. **“沟通发涩 = 立即触发 Scenario Testing”**：当 Agent 提问读着绕口（如 Q1 团购退款时有人领 Seat），别硬答，直接叫停让 Agent 用具名角色（Priya / Liam / Ben）跑 6 个边界场景（S1–S6），自然逼出清晰实体层级：`Purchase` → `Individual Purchase` / `Team Licence` → `Seat`（`Claimed` / `Unclaimed`）。
+  4. **人对 AI 要双向校准**：AI 一口气往 Glossary 塞了 `Void Seat`（拗口不承重）和 `Access`（过于显而易见），Matt 凭品味当场砍掉；随后 AI 又过于保守宣称“零个决策配写 ADR”，Matt 反向提醒“涉及真金白银和密集约束”，逼出二次过筛。
+  5. **ADR 极简三门槛（3–10 行足够）**：只有同时满足「难逆转 + 无上下文会困惑 + 真实权衡」才进 `docs/adr/`（如保留退款后进度行、审批瞬间收回权限、Team Licence 全额退且 Open 期冻结未领 Seat、访问权不绑定单笔购买）；易改的权限开关/提示文案/UI 字段全部留在 PRD。
+- **关键实战回放**：`/clear` + `/grill-with-docs`（明确划出 Out of Scope）→ 首轮反查代码抓漏洞并确立 `Platform Admin`/`Team Admin` → 第二轮 Q1 发涩喊停切入 S1–S6 场景测试并画 4 层实体图 → 砍掉 AI 乱造的 `Void Seat`/`Access` → 推翻 AI“不写 ADR”结论，二次筛选落盘 4 份极简 ADR（`0001`–`0004`）。
+- **最容易漏掉的隐形细节**：`0001` ADR 末尾点睛一句 *"Rows for a learner with no place on the course are expected, not orphans to clean up"*——ADR 最大的实战价值，是防止半年后失忆的新 Agent 把刻意留存的数据当“脏数据/孤儿记录”写脚本清掉。
+
+---
+
 ## 🧠 核心脉络与深度拆解
 
 ### 1. 带着 `GLOSSARY.md` 发起 `/grill-with-docs`（`00:00–02:40`）
