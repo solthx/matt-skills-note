@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **67 / 97** 个已上传视频（`🔴 必看视频`: 11 ｜ `🟡 按需跳看片段`: 18 ｜ `🟢 看笔记即可`: 38；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **76 / 97** 个已上传视频（`🔴 必看视频`: 12 ｜ `🟡 按需跳看片段`: 20 ｜ `🟢 看笔记即可`: 44；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（67 篇）
+## 📚 已完成笔记速查表（76 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -74,6 +74,9 @@
 | `060` | [Pruning CODING_STANDARDS.md Solution（精简编码规范文档实战解答）](./notes/060-pruning-coding-standards-solution-精简编码规范文档实战解答.md) | `05:42` | `🟡 按需跳看片段` | 69 秒实证审计抓出“`.prettierrc`/`.husky/` 未接线、37 文件格式违规”，6 刀将 `CODING_STANDARDS.md` 从 **421 行砍至 111 行**（保留 15 条附真实事故的判断型规则），并示范 **Secret Gist 跨会话暂存计划**与 **Skill 两半（Steps vs Reference）拆解复用**；**跳看 `00:25–01:35` 与 `03:50–05:35`** | [ ] |
 | `061` | [Our First Automated Checks（第一批自动化检查）](./notes/061-our-first-automated-checks-第一批自动化检查.md) | `04:02` | `🟢 看笔记即可` | 第一批检查架构设计与练习布置：论证 **Pre-Commit Hook 完胜 Per-Edit Hook**（避免重构中间态狂喷报错烧 Token），打破现成 Linter 思维引入 **`<= 5,000` tokens（`bytes / 4`）自定义单文件脚本**（防 10k 大文件迫使 Agent 盲目 `grep`），并立下 **`< 3 秒`** pre-commit 延迟铁预算；实演见 `062` | [ ] |
 | `062` | [Our First Automated Checks Solution（第一批自动化检查实战解答）](./notes/062-our-first-automated-checks-solution-第一批自动化检查实战解答.md) | `07:45` | `🔴 必看视频` | “用 CPU 周期换 Token”硬核实战：落地 `husky` + `lint-staged` + **报错即动态 `AGENTS.md`** 的 `check-file-tokens.js`（零基准成本动态注入拆分指南），现场抓包并压测砍掉 `13.9s` 臃肿钩子压回 `1.4s–2.1s`（否决 `pre-push`、归口 CI），亲手触发提交拦截验活并点透 **`pre-commit` 仅是可被 `HUSKY=0` 绕过的 Soft Gate，唯 CI 是 Hard Gate** | [ ] |
+| `063` | [Speeding Up Our Automated Checks（加速自动化检查）](./notes/063-speeding-up-our-automated-checks-加速自动化检查.md) | `05:37` | `🟡 按需跳看片段` | 围绕 3 秒 pre-commit 预算做“工具链换代 + 并行 + 增量缓存”实证调优：Biome（`0.03s`）替 Prettier、借 `npm:` 别名双装 TS 5.9 + TS 7（`~8s → 0.2s`，绕过 `depcruise` 静默 0 模块失效暗坑）、`depcruise --cache`（`0.45s`）并修复 `lint-staged --no-stash` 并行竞态，前瞻移除易膨胀的 Vitest 后压至 **`~0.75s`**；**跳看 `02:00–03:57`** 看实证排坑与植入故障验活 | [ ] |
+| `064` | [Writing A Custom Lint Rule（编写自定义 Lint 规则）](./notes/064-writing-a-custom-lint-rule-编写自定义Lint规则.md) | `03:40` | `🟢 看笔记即可` | 3 分 40 秒练习破题：以极速 **`oxlint`** 替代 ESLint 闭环 `CODING_STANDARDS.md` 瘦身并守住 3 秒预算；借 644 测试全绿仍被 `%') OR 1=1 OR ('` 打穿的 `sql.raw()` SQL 注入漏洞，论证拒绝粗暴全局禁用 API、改用 `/retro` 铸造自定义 AST 规则拦截动态字符串的思路；实操全在 `065` | [ ] |
+| `065` | [Writing A Custom Lint Rule Solution（编写自定义 Lint 规则实战解答）](./notes/065-writing-a-custom-lint-rule-solution-编写自定义Lint规则实战解答.md) | `01:48` | `🟢 看笔记即可` | 仅耗 `38.2k` tokens（`4.0%`）与 `58s`，`/retro` 自动加载 `writing-for-agents` 写出 39 行 `lint-rules/sql-raw.js` 白名单 AST 插件（全仓 139 文件/170 规则仅 **`576ms`**），报错自带正向替换指引精准打红 `courses.tsx:50` 并克制拒绝过早向 `CODING_STANDARDS.md` 灌水；一句 `Fix the bug!` 切回 `like()` 全绿闭环 | [ ] |
 | `066` | [Mutation Testing（变异测试实战）](./notes/066-mutation-testing-变异测试实战.md) | `04:16` | `🟢 看笔记即可` | 4 分钟原理与练习布置：拆解变异测试 5 步闭环（往源码注入微小缺陷给测试套件评分、让 Agent 极难靠水测试作弊）、Diff-Hunk 级局部收口策略，以及经 `/retro` 沉淀的项目本地 `mutation-testing` Skill（强约束只读 `reports/mutation/mutation.json`、`jq` 过滤，严禁误读陈旧缓存 `stryker-incremental.json`）；完整 Live Demo 全在 `067` | [ ] |
 | `067` | [Mutation Testing Solution（变异测试实战解答）](./notes/067-mutation-testing-solution-变异测试实战解答.md) | `04:01` | `🟡 按需跳看片段` | 仅耗 `46.5k`（5% 上下文）实战：Diff 级变异秒抓 `toContain("lesson")` 假绿断言（`55.56%→100%`），全文件突袭把存量测试打回 **`50%`** 并顺手挖出 `ts`/`js`/`sh`/`yml` 高亮缺失源码 Bug，补齐 17 测试升至 **`90%`**（661 全绿）并放过 7 个无害等价变异体；落地为 `AGENTS.md` 末位信息反馈而非 `pre-commit` 硬门禁；**跳看 `00:38–02:18`** 看 Stryker HTML 爆红与分诊 | [ ] |
 | `068` | [Data Sources（为 Agent 接入数据源）](./notes/068-data-sources-为Agent接入数据源.md) | `02:28` | `🟢 看笔记即可` | 2 分半纯概念过渡片：提出 `Model → Harness → Agent → Environment` 四层模型与“只接触文件系统+测试的 Agent 本质是瞎的”核心论断，盘点 7 类高杠杆数据源（开发/生产日志、实时前端、本地/只读生产库、Issue/Sentry/Bugsnag、客户通话逐字稿 Wiki），将 Automated Checks 与 Data Sources 统一归入 **Feedback Loops** 主线 | [ ] |
@@ -91,6 +94,12 @@
 | `080` | [Splitting Build From Review Solution（分离构建与审查实战解答）](./notes/080-splitting-build-from-review-solution-分离构建与审查实战解答.md) | `06:42` | `🔴 必看视频` | 自主工厂核心验证：完全不共享 Builder 上下文、刻意不读 PR 描述的冷启动 Reviewer（`5m 25s`）仅凭 Diff + `CODING_STANDARDS.md` + 原始 Issue，亲手推送 3 笔修复（跨课节笔记串味 `key` Bug、Trim 未保存卡死 Bug、路由越界查库与 `Number()` 漏洞），揭穿 `.oxlintrc.json` 偷加 7 条豁免，并输出 8 条 `Rules this review wanted and could not find` 直喂 `/retro` | [ ] |
 | `081` | [Retro A Run（对自主工厂运行做复盘）](./notes/081-retro-a-run-对自主工厂运行做复盘.md) | `01:55` | `🟢 看笔记即可` | 不到 2 分钟练习布题短片：将 `/retro` 从本地 HITL 会话拓展到远程 AFK GitHub Actions 运行轨迹——`/clear` 后把通向 PR `#3` 的 `review + implement` 双 Run URL 连同“评论文字墙重复”批评与 `Rules wanted` 清单一起喂给 `/retro`；完整纠偏与改造全在 `082` | [ ] |
 | `082` | [Retro A Run Solution（自主工厂运行复盘实战解答）](./notes/082-retro-a-run-solution-自主工厂运行复盘实战解答.md) | `08:46` | `🔴 必看视频` | 教科书级远程工厂 `/retro` 与 4 次实时人类纠偏（合入 PR `#4`）：改由 `review.ts` 代码拼接单一真相源根治评论重复、化解 `5,000` Token Hook 与 Reviewer 内战并坚持 Commit 批处理、落地 3 道红绿验证的新确定性检查并清除 3 大 CI 重复浪费；高能拦截 AI 保护内联 `why` 注释（转进 ADR）、放弃 24 路由高豁免规则并现场抓包 `AGENTS.md` 偷渡废指令 | [ ] |
+| `087` | [What Infrastructure Do I Need（软件工厂基础设施五要素）](./notes/087-what-infrastructure-do-i-need-软件工厂基础设施五要素.md) | `08:42` | `🟢 看笔记即可` | Part 2 架构开篇：把 GitHub 教学栈拆解为 5 个可替换基础设施槽位（Ticket Tracker / Git Host 沿用现状，**Runner 与 Orchestrator 为 `P1`**，**Observability 为 `P2`**），确立 Runner 必须极度可丢弃（零持久状态）原则，并公开 Matt 生产栈（`Linear + GitHub + Daytona + Custom Server (Sandcastle) + Langfuse`）与自建编排器的真实维护痛点 | [ ] |
+| `088` | [Choosing Your Infrastructure（工厂基础设施选型练习）](./notes/088-choosing-your-infrastructure-工厂基础设施选型练习.md) | `02:48` | `🟢 看笔记即可` | 2 分 48 秒练习布题与技能开箱：通过 `npm run cherry-pick add-software-factory-skill` 拉入含 4 份“声明可能过时、须实时联网查验”选型指南的 `/software-factory`，用 `/grill-me` 附 `Ask one question at a time.` 按真实价格与用量拍板 5 槽位（暂不部署）；完整实战全在 `089` | [ ] |
+| `089` | [Choosing Your Infrastructure Solution（工厂基础设施选型实战解答）](./notes/089-choosing-your-infrastructure-solution-工厂基础设施选型实战解答.md) | `13:21` | `🔴 必看视频` | 高能 19 轮生产级选型实战：强纠偏加载 `/software-factory` 术语、拆透编排器 5 大生死题与实时核价、3 次关键人类否决 AI（Q3 选 `noSandbox()` + `waitForEvent` 防发版杀任务、Q5 选 Daytona 消额度、Q17 单建多仓工厂 `cohort-005-factory`），借 `OTEL_*` 直连 Langfuse Cloud 救回 `/retro` 轨迹，落盘 GitHub Spec `#16`；**跳看 `02:26–04:39`、`06:32–08:06`、`09:28–10:49`、`11:25–13:21`** | [ ] |
+| `090` | [Whiteboard Your Own Tasks（白板设计自定义工厂任务）](./notes/090-whiteboard-your-own-tasks-白板设计自定义工厂任务.md) | `04:31` | `🟢 看笔记即可` | 任务设计过渡课：钉死 `Task` / `Trigger` / `Run`（**永不原地等人类**）/ `Runner` 词汇，给出 5 色角色徽章 TLDraw 模板，并以 `Explore Tickets` 批量分组探索流示范“每节点标明动作 + 所属系统、用 `...` 截断下游常规流、脑内绑定 `089` 选定具体云栈”的白板法 | [ ] |
+| `091` | [Improve Codebase Architecture（定时自动改进代码架构）](./notes/091-improve-codebase-architecture-定时自动改进代码架构.md) | `01:48` | `🟢 看笔记即可` | 1 分 48 秒首道白板布题短片：引入编排器定时循环（Orchestrator Loops / Cron），要求设计每日自动运行 `/improve-codebase-architecture` 的任务流，聚焦落 Ticket 还是 PR、人工介入点与“先慢启动验刹车再踩油门”的调速变量；双方案实操解答全在 `092` | [ ] |
+| `092` | [Improve Codebase Architecture Solution（定时自动改进代码架构实战解答）](./notes/092-improve-codebase-architecture-solution-定时自动改进代码架构实战解答.md) | `05:48` | `🟡 按需跳看片段` | 双方案白板演进实战：保守流为定时 `/improve-codebase-architecture` 加装**专属标签查重 + 存量工单熔断（`>5` → 适配多候选调至 `>20`、周期调为每 2 天）**与三大调速旋钮；激进 `(no human)` 流现场暴露“同 Runner 内顺手做重重构跌进 Dumb Zone”硬伤；**跳看 `00:54–03:16`、`03:39–05:21`** | [ ] |
 
 ---
 
@@ -158,9 +167,9 @@
 - [x] `060` [Pruning CODING_STANDARDS.md Solution（精简编码规范文档实战解答）](./notes/060-pruning-coding-standards-solution-精简编码规范文档实战解答.md) (`05:42` · `🟡 按需跳看片段`)
 - [x] `061` [Our First Automated Checks（第一批自动化检查）](./notes/061-our-first-automated-checks-第一批自动化检查.md) (`04:02` · `🟢 看笔记即可`)
 - [x] `062` [Our First Automated Checks Solution（第一批自动化检查实战解答）](./notes/062-our-first-automated-checks-solution-第一批自动化检查实战解答.md) (`07:45` · `🔴 必看视频`)
-- [ ] `063` Speeding Up Our Automated Checks
-- [ ] `064` Writing A Custom Lint Rule
-- [ ] `065` Writing A Custom Lint Rule Solution
+- [x] `063` [Speeding Up Our Automated Checks（加速自动化检查）](./notes/063-speeding-up-our-automated-checks-加速自动化检查.md) (`05:37` · `🟡 按需跳看片段`)
+- [x] `064` [Writing A Custom Lint Rule（编写自定义 Lint 规则）](./notes/064-writing-a-custom-lint-rule-编写自定义Lint规则.md) (`03:40` · `🟢 看笔记即可`)
+- [x] `065` [Writing A Custom Lint Rule Solution（编写自定义 Lint 规则实战解答）](./notes/065-writing-a-custom-lint-rule-solution-编写自定义Lint规则实战解答.md) (`01:48` · `🟢 看笔记即可`)
 - [x] `066` [Mutation Testing（变异测试实战）](./notes/066-mutation-testing-变异测试实战.md) (`04:16` · `🟢 看笔记即可`)
 - [x] `067` [Mutation Testing Solution（变异测试实战解答）](./notes/067-mutation-testing-solution-变异测试实战解答.md) (`04:01` · `🟡 按需跳看片段`)
 - [x] `068` [Data Sources（为 Agent 接入数据源）](./notes/068-data-sources-为Agent接入数据源.md) (`02:28` · `🟢 看笔记即可`)
@@ -184,12 +193,12 @@
 - [ ] `084` Explore Before You Commit Solution
 - [ ] `085` Chaining The Whole Factory
 - [ ] `086` Chaining The Whole Factory Solution
-- [ ] `087` What Infrastructure Do I Need
-- [ ] `088` Choosing Your Infrastructure
-- [ ] `089` Choosing Your Infrastructure Solution
-- [ ] `090` Whiteboard Your Own Tasks
-- [ ] `091` Improve Codebase Architecture
-- [ ] `092` Improve Codebase Architecture Solution
+- [x] `087` [What Infrastructure Do I Need（软件工厂基础设施五要素）](./notes/087-what-infrastructure-do-i-need-软件工厂基础设施五要素.md) (`08:42` · `🟢 看笔记即可`)
+- [x] `088` [Choosing Your Infrastructure（工厂基础设施选型练习）](./notes/088-choosing-your-infrastructure-工厂基础设施选型练习.md) (`02:48` · `🟢 看笔记即可`)
+- [x] `089` [Choosing Your Infrastructure Solution（工厂基础设施选型实战解答）](./notes/089-choosing-your-infrastructure-solution-工厂基础设施选型实战解答.md) (`13:21` · `🔴 必看视频`)
+- [x] `090` [Whiteboard Your Own Tasks（白板设计自定义工厂任务）](./notes/090-whiteboard-your-own-tasks-白板设计自定义工厂任务.md) (`04:31` · `🟢 看笔记即可`)
+- [x] `091` [Improve Codebase Architecture（定时自动改进代码架构）](./notes/091-improve-codebase-architecture-定时自动改进代码架构.md) (`01:48` · `🟢 看笔记即可`)
+- [x] `092` [Improve Codebase Architecture Solution（定时自动改进代码架构实战解答）](./notes/092-improve-codebase-architecture-solution-定时自动改进代码架构实战解答.md) (`05:48` · `🟡 按需跳看片段`)
 - [ ] `093` The Ratchet
 - [ ] `094` The Ratchet Solution
 - [ ] `095` The Morning Rebase
