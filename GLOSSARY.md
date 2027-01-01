@@ -28,6 +28,15 @@
 | **Fog of War（战争迷雾）** | Map `Not yet specified` 区中记录的范围内、但尚无法清晰表述成票的未知区域；随上游决策落地逐步“毕业”转化为新 Ticket，直至通向 Destination。 | `Backlog`, `Out of scope` | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
 | **Frontier（前沿）** | Wayfinder Map 中处于 Open + Unblocked + Unclaimed 状态的子票集合，代表当前“已知世界的边缘”，会话动手前须先 Assign 认领作为并发锁。 | 全部 Open Issues | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
 | **HITL / AFK** | 区分必须人类实时对话拍板（Human-in-the-Loop：`Grilling`、`Prototype`，严禁 Agent 自问自答）与 Agent 独立后台推进（Away From Keyboard：`Research` 子 Agent、自动 `Task`）的调度模式。 | 让 Agent 替人类回答 HITL 票 | [020](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) |
+| **Context Pointer（上下文指针）** | 在 Map `Decisions so far` 或调研工单评论中只保留一行精炼结论并附链接指向详细工单或临时分支文档的低分辨率引用机制，避免下游会话全量装载历史文本。 | 整段粘贴调研报告进 Issue/Map | [022](./notes/022-chart-the-map-solution-绘制Wayfinder地图实战解答.md) |
+| **Throwaway Research Branch（临时调研分支）** | 命名如 `research/<name>`、专用于存放带原始出处的完整 Markdown 调研报告的远端分支，推送但不开 PR、永不合并进主干，以防短保质期文档污染仓库。 | `Feature Branch`, `Docs Branch` | [022](./notes/022-chart-the-map-solution-绘制Wayfinder地图实战解答.md) |
+| **Fog Graduation（迷雾毕业）** | 当某张工单的决议让 `Not yet specified` 中的模糊区域变得可精准表述时，将其从迷雾区移除并自动孵化为正式子工单（附阻塞依赖）的地图动态演化机制。 | 提前预切全部模糊待办 | [024](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) |
+| **Smart Zone（聪明区）** | Coding Agent 上下文占用处于低水位、注意力聚焦且推理质量最优的工作区间（与 `Dumb Zone` 相对）；单会话只解一票再 `/clear` 是常驻 Smart Zone 的核心纪律。 | 塞满上下文再 `/compact` | [024](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) |
+| **Wrong Fidelity（错位保真度决策）** | 在仅有纸面调研、缺乏真实动手或原型反馈的低保真阶段，过早对高不确定性外部选型做出永久性承诺的决策失误；应降级为「暂定试跑 + 设客观原型门槛 + 预设兜底方案」。 | 纸面锁死供应商 | [026](./notes/026-grilling-ticket-2-solution-拷问决策工单2实战解答.md) |
+| **Prototypemaxxing（原型驱动探路）** | Wayfinder 官方核心策略（与 `Planmaxxing` 相对）：不在纸面上一次性画死庞大瀑布计划，而是用低成本、目标单一且带明确通过标准的微型原型工单尽早暴露真实约束，动态驱动地图生长。 | `Planmaxxing`, `Waterfall Planning` | [026](./notes/026-grilling-ticket-2-solution-拷问决策工单2实战解答.md) |
+| **Wizard（交互式配置向导）** | 由 model-invoked `wizard` Skill 基于固定只读库 `template.sh` 生成的交互式 Bash 脚本（默认阅后即焚），在本地独立终端打开浏览器 URL、指引点击、盲输入采集凭据并幂等写入 `.env` 或 GitHub Secrets，实现密钥不进 LLM 上下文。 | `Setup Doc`, 在聊天框倒操作清单 | [027](./notes/027-task-ticket-任务型工单与Wizard技能.md) |
+| **Model-Invoked Skill（模型自主调用技能）** | 未设置 `disable-model-invocation: true` 的 Skill（如 `wizard`），既可用户显式调用，也能由 Agent 根据 `description` 触发词与负面边界约束（`Don't invoke this for ...`）在合适时机自主唤起。 | `Slash-only Command` | [027](./notes/027-task-ticket-任务型工单与Wizard技能.md) |
+| **Secret-Free Verification（零泄露配置验活）** | 人工配完 `.env` 后，由 Agent 不读取/不打印明文进上下文，通过本地脚本实际解析密钥格式、真实请求外部 API 并配假 Key 负对照（`200` vs `401`）验活，专抓如 PTY `4,095` 字符静默截断等隐蔽配置缺陷。 | `cat .env` 直接打印核对 | [028](./notes/028-task-ticket-solution-任务型工单实战解答.md) |
 ---
 
 ## 二、课程实战项目（Cadence）领域词汇速查
@@ -52,3 +61,7 @@
 | **Refund Request** | 买方针对某笔具体 `Purchase` 提交的退款申请（含原因），状态分为 `Open` / `Approved` / `Declined`。 | `Refund`（指款项本身）, `Cancellation`, `Reversal`, `Chargeback` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
 | **Refund** | `Refund Request` 获批后实际退回买方的全额款项，状态分为 `Pending` / `Issued` / `Failed`。 | `Reversal`, `Chargeback`, `Cancellation` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
 | **Watch Limit** | 超过该 `Watched` 时长后即不再允许申请退款的阈值概念（不把具体小时数写死在文档中）。 | `Watch cap`, `Viewing threshold` | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Notification** | Cadence 发送给某人的消息，用于告知对方“某件与他相关的事情已经发生”（v1 仅限他人或系统触发的事件）。 | `Alert`, `Message`, `Activity` | [022](./notes/022-chart-the-map-solution-绘制Wayfinder地图实战解答.md) |
+| **Notification Feed** | 用户在 Cadence 应用内部查看所有 `Notification` 的入口与界面区域。 | `Inbox`, `Activity feed` | [022](./notes/022-chart-the-map-solution-绘制Wayfinder地图实战解答.md) |
+| **Discussion Question** | 除该课程所属 `Instructor` 之外的任何人在某课节下发表的顶层评论（加前缀限定以防与未来 Quiz Question 撞词）。 | `Question`（裸词）, `Comment` | [024](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) |
+| **Discussion Reply** | 对某条 `Discussion Question` 发表的回复（当前代码架构仅支持一层深度）。 | `Reply`（裸词）, `Answer` | [024](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) |

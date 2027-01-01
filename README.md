@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **8 / 97** 个已上传视频（`🔴 必看视频`: 1 ｜ `🟡 按需跳看片段`: 3 ｜ `🟢 看笔记即可`: 4；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **16 / 97** 个已上传视频（`🔴 必看视频`: 3 ｜ `🟡 按需跳看片段`: 5 ｜ `🟢 看笔记即可`: 8；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（8 篇）
+## 📚 已完成笔记速查表（16 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -32,6 +32,14 @@
 | `018` | [Q&A: Domain Language（领域语言答疑）](./notes/018-qa-domain-language-领域语言答疑.md) | `07:15` | `🟢 看笔记即可` | 模块 1 收官 5 问：冲突先加前缀再拆 `GLOSSARY-MAP.md`、术语更新与代码改名须在 `to-spec` 前合并、好词来自真实用户、按需慢长、严禁放手让 Agent 托管术语表 | [ ] |
 | `019` | [The Limits Of One Session（单次会话的上下文极限）](./notes/019-the-limits-of-one-session-单次会话的上下文极限.md) | `04:35` | `🟢 看笔记即可` | 瓶颈从执行转向规划：单会话在 `150k`+ 撞入 Dumb Zone 且无法靠压缩解救，手动拆分陷入 Catch-22；借 *Shape Up* 5 级保真度光谱引出跨会话规划利器 `/wayfinder` | [ ] |
 | `020` | [Charting The Way（用 Wayfinder 绘制路线图）](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) | `08:34` | `🟡 按需跳看片段` | 拆解 `/wayfinder` 架构：`wayfinder:map` 低分辨率索引 + 战争迷雾 DAG + Frontier 认领锁 + 四类决策票（`Grilling`/`Prototype`/`Research (AFK)`/`Task`）；**跳看 `03:11–07:44`** DAG 动画 | [ ] |
+| `021` | [Chart The Map（绘制 Wayfinder 地图）](./notes/021-chart-the-map-绘制Wayfinder地图.md) | `01:34` | `🟢 看笔记即可` | 1 分半练习布置短片：以 Cadence 站内通知为例给出启动 `/wayfinder` 的直觉信号（面对战争迷雾心里发虚），强调首次会话锁死终点为 Spec 并留意 Research 工单落地；实操全在 `022` | [ ] |
+| `022` | [Chart The Map Solution（绘制 Wayfinder 地图实战解答）](./notes/022-chart-the-map-solution-绘制Wayfinder地图实战解答.md) | `07:42` | `🔴 必看视频` | 教科书级 `/wayfinder` 绘图实战：2 轮广度拷问 + 4 次精准纠偏（自建 UI 要 Headless API、No Bake-off、自定 `Notification Feed`），建出集齐 4 类工单的 `#12` 地图，2 个 AFK Research 子 Agent 实时自动落盘临时分支并关单 | [ ] |
+| `023` | [Grilling Ticket（拷问决策工单）](./notes/023-grilling-ticket-拷问决策工单.md) | `00:49` | `🟢 看笔记即可` | 49 秒过渡短片：只强调一条高价值纪律——哪怕绘图会话才用 `5%` 上下文，推进下一张票也必须先 `/clear` 再 `/wayfinder <issue-url>`，完整问答见 `024` | [ ] |
+| `024` | [Grilling Ticket Solution（拷问决策工单实战解答）](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) | `04:28` | `🟡 按需跳看片段` | 全程仅占 `5%` 上下文稳居 Smart Zone：先查代码抓出 4 处术语表偏差、定下 v1 共 7 条通知并示范迷雾自动毕业成新票 `#20`；**跳看 `01:23–02:07`** 两次人类纠偏（讲师报名 Opt-in + `Discussion Question` 防撞词） | [ ] |
+| `025` | [Grilling Ticket 2（拷问决策工单 2）](./notes/025-grilling-ticket-2-拷问决策工单2.md) | `00:29` | `🟢 看笔记即可` | 29 秒练习衔接短片：展示 `#12` 地图 `3 / 8` 进展快照与前置 `Research`（`#13`/`#14`）解锁选型工单 `#16` 的依赖关系；实操与动态扩图全在 `026`，可直接跳过原片 | [ ] |
+| `026` | [Grilling Ticket 2 Solution（拷问决策工单 2 实战解答）](./notes/026-grilling-ticket-2-solution-拷问决策工单2实战解答.md) | `03:23` | `🟡 按需跳看片段` | 以「错位保真度」拒绝纸面锁死 Knock、延后隐藏的 Firebase/Email 注册、拆分 4 条硬验收标准的原型票 `#21`（Courier 兜底）并动态扩图至 `4 / 9`；**跳看 `00:09–03:23`** 感受 Prototypemaxxing 扩图 | [ ] |
+| `027` | [Task Ticket（任务型工单与 Wizard 技能）](./notes/027-task-ticket-任务型工单与Wizard技能.md) | `01:34` | `🟢 看笔记即可` | 1 分半练习与新技能简介：明确 `wayfinder:task` 仅用于解除决策阻塞（`#17` 配 Knock 密钥），引入 model-invoked `wizard` Skill（固定 `template.sh` 库），并强调严禁在 Claude Code `!` 模式下跑交互脚本；实操见 `028` | [ ] |
+| `028` | [Task Ticket Solution（任务型工单实战解答）](./notes/028-task-ticket-solution-任务型工单实战解答.md) | `05:11` | `🔴 必看视频` | 高密度 `wizard` 现场实战：Agent 自主唤起向导并查 Knock 文档防编造、本地独立终端实现密钥零进上下文；零泄露验活一枪抓出 **Linux PTY 4,095 字符静默截断 Base64 RSA 私钥**暗坑并真签 Token 联调闭环 | [ ] |
 
 ---
 
@@ -51,14 +59,14 @@
 ### 模块 2：跨会话规划、Wayfinder、原型与 Spec → Implement（`019–035`）
 - [x] `019` [The Limits Of One Session（单次会话的上下文极限）](./notes/019-the-limits-of-one-session-单次会话的上下文极限.md) (`04:35` · `🟢 看笔记即可`)
 - [x] `020` [Charting The Way（用 Wayfinder 绘制路线图）](./notes/020-charting-the-way-用Wayfinder绘制路线图.md) (`08:34` · `🟡 按需跳看片段`)
-- [ ] `021` Chart The Map
-- [ ] `022` Chart The Map Solution
-- [ ] `023` Grilling Ticket
-- [ ] `024` Grilling Ticket Solution
-- [ ] `025` Grilling Ticket 2
-- [ ] `026` Grilling Ticket 2 Solution
-- [ ] `027` Task Ticket
-- [ ] `028` Task Ticket Solution
+- [x] `021` [Chart The Map（绘制 Wayfinder 地图）](./notes/021-chart-the-map-绘制Wayfinder地图.md) (`01:34` · `🟢 看笔记即可`)
+- [x] `022` [Chart The Map Solution（绘制 Wayfinder 地图实战解答）](./notes/022-chart-the-map-solution-绘制Wayfinder地图实战解答.md) (`07:42` · `🔴 必看视频`)
+- [x] `023` [Grilling Ticket（拷问决策工单）](./notes/023-grilling-ticket-拷问决策工单.md) (`00:49` · `🟢 看笔记即可`)
+- [x] `024` [Grilling Ticket Solution（拷问决策工单实战解答）](./notes/024-grilling-ticket-solution-拷问决策工单实战解答.md) (`04:28` · `🟡 按需跳看片段`)
+- [x] `025` [Grilling Ticket 2（拷问决策工单 2）](./notes/025-grilling-ticket-2-拷问决策工单2.md) (`00:29` · `🟢 看笔记即可`)
+- [x] `026` [Grilling Ticket 2 Solution（拷问决策工单 2 实战解答）](./notes/026-grilling-ticket-2-solution-拷问决策工单2实战解答.md) (`03:23` · `🟡 按需跳看片段`)
+- [x] `027` [Task Ticket（任务型工单与 Wizard 技能）](./notes/027-task-ticket-任务型工单与Wizard技能.md) (`01:34` · `🟢 看笔记即可`)
+- [x] `028` [Task Ticket Solution（任务型工单实战解答）](./notes/028-task-ticket-solution-任务型工单实战解答.md) (`05:11` · `🔴 必看视频`)
 - [ ] `029` Prototype Ticket
 - [ ] `030` Prototype Ticket Solution
 - [ ] `031` Finish The Map
