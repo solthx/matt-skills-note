@@ -1,0 +1,45 @@
+# GLOSSARY — 全系列中英核心术语表
+
+本文件沉淀 Matt Pocock — *Software Factories for Real Engineers* 全系列笔记中反复出现的核心工程术语与课程示例项目（Cadence）领域词汇。遵循课程本身的 `GLOSSARY-FORMAT.md` 原则：**只保留真正压缩沟通、消除歧义的承重术语，绝不堆砌实现细节与通用编程常识**。每完成新课笔记时同步增量维护。
+
+---
+
+## 一、AI Coding 工程方法论与工作流术语
+
+| 英文术语 | 中文释义（课程语境） | 应避免混用（`_Avoid_`） | 首次出现 |
+| :--- | :--- | :--- | :--- |
+| **ADR (Architecture Decision Record)** | 极简决策记录（通常 1–3 句话），仅记录同时满足「难逆转 + 无上下文会令人困惑 + 存在真实权衡」的决定及其 *Why*，放在 `docs/adr/NNNN-slug.md`。 | `Spec`, `Session Diary`, `Meeting Notes` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Bounded Context** | DDD 限界上下文：共享同一套领域语言的语义边界；只有同一词在两个子域里确有不同合法含义时，才用 `GLOSSARY-MAP.md` 拆分。 | `Package`, `Folder`, `Microservice` | [014](./notes/014-pruning-the-glossary-精简术语表.md) |
+| **Broken Windows（破窗效应）** | 代码注释、测试名、UI 文案或 ADR 中残留的旧术语与不一致命名；在 Agent 时代修复极廉价，应顺手清零以防污染后续会话上下文。 | `Tech Debt`（范围过泛） | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Cross-referencing（代码交叉核对）** | `domain-modeling` 在问答过程中主动对照源码、既有 `GLOSSARY.md` 与 ADR，当场指出“你说规则是 X，但代码实现是 Y”的冲突。 | — | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Glossary Pruning（术语表修剪）** | 定期审视并删减 `GLOSSARY.md` 中混入的实现细节、硬编码常量、通用编程词与非承重词条，使术语表变短的频率与变长一样高。 | `Doc Cleanup` | [014](./notes/014-pruning-the-glossary-精简术语表.md) |
+| **Grilling（深度拷问对齐）** | 动工前由 Agent 沿着设计树逐层追问边界与取舍，直到人机达成共享理解（Shared Understanding）的交互式澄清流程。 | `Brainstorming`, `Chatting` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Load-bearing Term（承重术语）** | 真正承担领域沟通压缩作用的词汇——删掉后人机沟通会变啰嗦或出现歧义；不承重的词（如 `Void Seat`、`Access`）应果断剔除。 | `Buzzword`, `Keyword` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) / [014](./notes/014-pruning-the-glossary-精简术语表.md) |
+| **Qualifying Generic Nouns（泛化名词限定）** | 同一上下文内通用名词（如 `Admin`）指代多种角色时，为全部变体显式加限定前缀（`Platform Admin` vs `Team Admin`），并在 `_Avoid_` 中封杀裸词。 | 裸用 `Admin`, `User`, `Status` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Scenario Testing（具名场景测试）** | 当人机沟通发涩（Crunchy）时，立即暂停抽象讨论，构造 4–6 个带具名角色（如 Priya / Liam / Ben）的具体边界情节压测规则，逼出概念缺口与代码 Bug。 | 泛泛举例 | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Ubiquitous Language（通用语言）** | 开发者、领域专家、代码符号、测试与 Coding Agent 共同遵守的唯一精确词汇表（承载文件为 `GLOSSARY.md`）。 | `CONTEXT.md`（v1.3.0 前旧名） | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+
+---
+
+## 二、课程实战项目（Cadence）领域词汇速查
+
+> 课程贯穿一个名为 **Cadence** 的视频课程平台实战仓库（`cohort-005-project`），下表汇总截至当前笔记沉淀的 Cadence 最终校准词汇，便于阅读后续课次时快速对照。
+
+| 英文术语 | 中文释义（Cadence 业务语境） | 应避免混用（`_Avoid_`） | 出现 / 校准课次 |
+| :--- | :--- | :--- | :--- |
+| **Student** | 在 Cadence 平台上学习课程的人（因代码存量 180 vs 8 击败 `Learner`）。 | `Learner`, `User` | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Instructor** | 创建并拥有课程、可查看已注册学员花名册的讲师。 | `Teacher`, `Author`, `Creator` | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Platform Admin** | 运营 Cadence 平台的内部员工，唯一有权审批 `Refund Request` 的角色。 | `Admin (on its own)`, `the team`, `Staff` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Team Admin** | 购买并管理 `Team Licence` 的学员，对 `Refund Request` 无审批权。 | `Admin (on its own)` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Enrollment** | 学员在某门课程上的学习资格（每名学员每门课至多一个，不论来自自购还是团队 Seat）。 | `Place on a course`, `Access` | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Lapsed** | 曾因退款失去课程 `Enrollment`、但仍保留学习进度记录的学员（讲师花名册徽章）。 | `Inactive Enrollment` | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Watched** | 学员在一门课程中实际播放过的视频总秒数（各课最远播放进度之和），而非点开的课节数。 | `Viewed`, `Progress` | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Purchase** | 针对一门课程的单次付款，分为 `Individual Purchase` 与 `Team Licence` 两类。 | `Order`, `Transaction` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Individual Purchase** | 学员为自己购买的 `Purchase`，直接授予买方 `Enrollment`。 | — | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) / [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Team Licence** | `Team Admin` 为他人购买的 `Purchase`，授予若干 `Seats` 而非买方本人的 `Enrollment`。 | `Team purchase`, `Bulk purchase` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) / [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
+| **Seat** | `Team Licence` 上的单个名额，学员认领后可获得课程 `Enrollment`。 | `Coupon`, `Code`, `Voucher` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Unclaimed Seat** | 尚未被任何学员认领的 `Seat`（`Open Refund Request` 期间会被冻结不可认领）。 | `Void Seat`（已否决） | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Claimed Seat** | 已被某学员认领的 `Seat`，归属该学员；含任一 `Claimed Seat` 的 `Team Licence` 不可退款。 | — | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Refund Request** | 买方针对某笔具体 `Purchase` 提交的退款申请（含原因），状态分为 `Open` / `Approved` / `Declined`。 | `Refund`（指款项本身）, `Cancellation`, `Reversal`, `Chargeback` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Refund** | `Refund Request` 获批后实际退回买方的全额款项，状态分为 `Pending` / `Issued` / `Failed`。 | `Reversal`, `Chargeback`, `Cancellation` | [013](./notes/013-writing-an-adr-solution-编写ADR实战解答.md) |
+| **Watch Limit** | 超过该 `Watched` 时长后即不再允许申请退款的阈值概念（不把具体小时数写死在文档中）。 | `Watch cap`, `Viewing threshold` | [015](./notes/015-pruning-the-glossary-solution-精简术语表实战解答.md) |
