@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **91 / 97** 个已上传视频（`🔴 必看视频`: 13 ｜ `🟡 按需跳看片段`: 24 ｜ `🟢 看笔记即可`: 54；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **97 / 97** 个已上传视频（`🔴 必看视频`: 13 ｜ `🟡 按需跳看片段`: 29 ｜ `🟢 看笔记即可`: 55；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（91 篇）
+## 📚 已完成笔记速查表（97 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -115,6 +115,12 @@
 | `101` | [Implement Spec（工厂级 Implement Spec 设计）](./notes/101-implement-spec-工厂级Implement-Spec设计.md) | `01:59` | `🟢 看笔记即可` | 压轴工厂白板布题短片：要求把 `/implement-spec` 文本技能（DAG Frontier 并发 + 共享探索笔记 + Worktree TDD + Merger + Review）转译为确定性 Orchestrator + 无状态 Runners，增加“仅输入无附带工单的 Spec”变体，并以“白班 Wayfinder 规划 / 夜班 Implement Spec 吞吐”定位工厂心脏；完整解答见 `102` | [ ] |
 | `102` | [Implement Spec Solution（工厂级 Implement Spec 实战解答）](./notes/102-implement-spec-solution-工厂级Implement-Spec实战解答.md) | `06:38` | `🟡 按需跳看片段` | 全课最高阶白板解答（多轮 DAG 循环 + 多 Runner 并行扇出汇聚）：以“远端分支 + Spec 评论指针”外化探索笔记，用确定性代码计算 Frontier，并从 `v1`（单 Runner 扛整层 Frontier 易被 5 份应用/测试撑爆）推演出 Matt 首选的 **`v2`（每票独立 Runner → 远端分支 → `Once all complete...` 汇聚屏障 → 专用 Merger Runner）**；**跳看 `02:11–05:17`** | [ ] |
 | `103` | [Wrapping Up（全课程总结与结业寄语）](./notes/103-wrapping-up-全课程总结与结业寄语.md) | `03:14` | `🟢 看笔记即可` | 全课程 9 大模块结业总览：沿着「HITL 信任底座 → Domain Language 全链路复利 → Wayfinder（披着刹车外衣的油门）→ Review（破解行业头号人工审查瓶颈）→ Codebase Design × Feedback Loops 孪生防线 → 自主软件工厂」收束因果链并附 20 项官方工程技能映射与 4 周落地路线图 | [ ] |
+| `OH-P04` | [Day 1 Morning Office Hours（第 1 天上午直播答疑实录）](./notes/OH-P04-day1-morning-office-hours-第1天上午答疑实录.md) | `38:46` | `🟡 按需跳看片段` | Cohort 005 首场 12 问高能答疑：多仓 Agent Repo 渐进披露（`<=20` 直列、`~400` 按域分流）、Goodhart 定律反指标崇拜、Observability vs Cognitive Debt、实机演示并复盘 **`chief-of-staff`（现已重写为 `ea`）与 Karpathy 式 `Write history, not the present` 共享 Wiki**、双 Bot 端到端 QA 靶场，以及录播未讲的团队金句 **`Grill where your team already is`**；**跳看 `12:24–22:48`、`27:05–29:04`、`34:23–38:46`** | [ ] |
+| `OH-P05` | [Day 1 Afternoon Office Hours（第 1 天下午直播答疑实录）](./notes/OH-P05-day1-afternoon-office-hours-第1天下午答疑实录.md) | `35:02` | `🟢 看笔记即可` | 11 组硬核问答 + 4,000 提交大仓 `course-video-manager` 732→531 行术语表现场瘦身：破除严格 RGR 执念（保留 `do TDD` 作低 Token 开关）、**Why 先行**消灭弱智 Grilling、Petite Potato 的 **`Make the change fully verifiable`** 取代盲审单测、否定 `graphify`/`codegraph` 知识图谱、拆解 **`150k` 红线三大硬约束（忠实度 + 缓存过期成本 + 预处理延迟）** 与 30 年老代码库切斯特顿栅栏 | [ ] |
+| `OH-P06` | [Day 2, Morning: Office Hours（第 2 天上午答疑实录）](./notes/OH-P06-day2-morning-office-hours-第2天上午答疑实录.md) | `49:30` | `🟡 按需跳看片段` | Cohort 005 第 2 天上午 14 问 + Adam Tornhill *Code for Machines* 同看：AI 需 `9.5–10.0` 代码健康度（`9.0` 即令缺陷率飙 ~60%，健康代码省 40–45% Token），黑灯工厂因“有状态代码库投毒”结构性失效，Home Repo + 引导词（Leading Words）+ 安全第 3 审查轴 + A/B Judge 构成团队级落地底座；**跳看 `08:13–11:31`、`18:18–35:15`、`35:18–37:28`** | [ ] |
+| `OH-P07` | [Day 2, Afternoon: Office Hours（第 2 天下午答疑实录）](./notes/OH-P07-day2-afternoon-office-hours-第2天下午答疑实录.md) | `49:10` | `🟡 按需跳看片段` | Cohort 005 第 2 天下午 19 问 + **179 万词生产级 `personal-wiki` 深度走读**（GitHub Actions + Sandcastle + Sonnet + `pnpm lint:wiki` 每小时自动摄取 8 路数据源）：厘清“软件工厂”定义、协作 Grilling（Slack）、单向门降险与 1/10 抽样、`test-audit` 清测试膨胀、Just-in-Time Docs 取代静态文档及新人架构远见成长路；**跳看 `17:29–31:00`、`36:17–40:28`** | [ ] |
+| `OH-P08` | [Day 3, Morning: Office Hours（第3天上午答疑实录）](./notes/OH-P08-day3-morning-office-hours-第3天上午答疑实录.md) | `47:32` | `🟡 按需跳看片段` | Day 3 上午 12 问 + 专题演示：以 21,000 行新功能 20% 为注释的定量审计坐实“借口型注释掩盖约 30 个真实质量缺陷”，首次现场演示面向非编码知识工作的 **`VECTOR` 6 步委托法**（含求职 Live Demo 与每 30 分钟巡检的 Cohort Discord Bot 真实轮次架构），并答清跨仓 `GLOSSARY.md` 放 Home Repo、Grilling 60–70% 接受率提前收口、200 万字 Wiki 拆分与 `pstack` 混搭策略；**跳看 `17:13–33:45`** | [ ] |
+| `OH-P09` | [Day 3, Afternoon: Office Hours（第3天下午答疑实录）](./notes/OH-P09-day3-afternoon-office-hours-第3天下午答疑实录.md) | `48:37` | `🟡 按需跳看片段` | Cohort 005 结营收官 14 问 + 生产仓实战：在 40 万行 TS 仓现场跑通 **"Comments Considered Harmful" 四分类审计与棘轮清理**（从 `eslint-disable` 注释下当场揪出真实 React 过期闭包 Bug 并将隐藏缩放数学迁入 ADR 0061 与术语表），并答清 `chief-of-staff`（现官方更名 `/ea`）、环路复杂度与禁 `useState` 护栏、**Chesterton's Fence** 抢救遗留代码、12-Spec 巨型 Wayfinder 地图里程碑切片、团队级 Home Repo 及让 Agent 进 Slack 消灭 **Meat Proxy**；**跳看 `16:50–31:35`** | [ ] |
 
 ---
 
@@ -227,12 +233,12 @@
 - [x] `103` [Wrapping Up（全课程总结与结业寄语）](./notes/103-wrapping-up-全课程总结与结业寄语.md) (`03:14` · `🟢 看笔记即可`)
 
 ### 模块 7：Live Office Hours 答疑实录（Day 1–3）
-- [ ] `OH-P04` Day 1, Morning — Office Hours
-- [ ] `OH-P05` Day 1, Afternoon — Office Hours
-- [ ] `OH-P06` Day 2, Morning — Office Hours
-- [ ] `OH-P07` Day 2, Afternoon — Office Hours
-- [ ] `OH-P08` Day 3, Morning — Office Hours
-- [ ] `OH-P09` Day 3, Afternoon — Office Hours
+- [x] `OH-P04` [Day 1 Morning Office Hours（第 1 天上午直播答疑实录）](./notes/OH-P04-day1-morning-office-hours-第1天上午答疑实录.md) (`38:46` · `🟡 按需跳看片段`)
+- [x] `OH-P05` [Day 1 Afternoon Office Hours（第 1 天下午直播答疑实录）](./notes/OH-P05-day1-afternoon-office-hours-第1天下午答疑实录.md) (`35:02` · `🟢 看笔记即可`)
+- [x] `OH-P06` [Day 2, Morning: Office Hours（第 2 天上午答疑实录）](./notes/OH-P06-day2-morning-office-hours-第2天上午答疑实录.md) (`49:30` · `🟡 按需跳看片段`)
+- [x] `OH-P07` [Day 2, Afternoon: Office Hours（第 2 天下午答疑实录）](./notes/OH-P07-day2-afternoon-office-hours-第2天下午答疑实录.md) (`49:10` · `🟡 按需跳看片段`)
+- [x] `OH-P08` [Day 3, Morning: Office Hours（第3天上午答疑实录）](./notes/OH-P08-day3-morning-office-hours-第3天上午答疑实录.md) (`47:32` · `🟡 按需跳看片段`)
+- [x] `OH-P09` [Day 3, Afternoon: Office Hours（第3天下午答疑实录）](./notes/OH-P09-day3-afternoon-office-hours-第3天下午答疑实录.md) (`48:37` · `🟡 按需跳看片段`)
 
 </details>
 
