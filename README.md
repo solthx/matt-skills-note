@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **45 / 97** 个已上传视频（`🔴 必看视频`: 8 ｜ `🟡 按需跳看片段`: 12 ｜ `🟢 看笔记即可`: 25；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **67 / 97** 个已上传视频（`🔴 必看视频`: 11 ｜ `🟡 按需跳看片段`: 18 ｜ `🟢 看笔记即可`: 38；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（45 篇）
+## 📚 已完成笔记速查表（67 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -69,6 +69,28 @@
 | `055` | [The improve-codebase-architecture Skill（代码库架构改进技能）](./notes/055-the-improve-codebase-architecture-skill-代码库架构改进技能.md) | `02:57` | `🟢 看笔记即可` | 3 分钟技能源码通读与练习布置：拆解 `/improve-codebase-architecture` 的只读诊断三步曲（`git log` YAGNI 热点筛选 + Deletion Test → OS 临时目录自包含 HTML 报告且严禁早产接口 → 选定后 Grilling + Inline 领域建模与承重否决 ADR），实战报告演示全在 `056` | [ ] |
 | `056` | [The improve-codebase-architecture Skill Solution（代码库架构改进技能实战解答）](./notes/056-the-improve-codebase-architecture-skill-solution-代码库架构改进技能实战解答.md) | `05:35` | `🟡 按需跳看片段` | 仅耗 `36.3k`（4% 上下文）扫出 `access.server.ts` 碎片化与 2 个安全洞（4 导入 / `~25` 路由自实现 / 15 份 `getUserById` 副本 / 0 测试），生成 4 张分层候选卡并跳过 `Speculative` 选中 1+2+3；**跳看 `00:55–03:37`** 直观感受 HTML 深模块与 `Request → Viewer` 纯值接缝视觉对比 | [ ] |
 | `057` | [implement-spec For Refactors（用 `/implement-spec` 做架构重构）](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) | `11:16` | `🔴 必看视频` | 模块 4 压轴端到端重构实战：24 问 Grilling + 秒剪 `GLOSSARY.md` 实现细节膨胀 + **3 路并行「Design It Twice」子 Agent 合成 Hybrid 接口** + `ADR-0013` + Spec `#36` & 11 票 DAG（`#37–#47`），`/clear` 后 `/implement-spec 36` 在 `spec-36-permissions` 跑通 644 测试、迁移 29 处路由并暴露 GitHub 提前关单暗坑 | [ ] |
+| `058` | [Making Bad Code (Nearly) Impossible（让坏代码几乎不可能出现）](./notes/058-making-bad-code-nearly-impossible-让坏代码几乎不可能出现.md) | `01:15` | `🟢 看笔记即可` | 模块 5「提升反馈闭环质量」75 秒开篇导览：定位软件工厂三道刹车最底层的 **Automated Checks（确定性检查）**，并揭示另一半常被忽略的杠杆 **Data Sources（环境数据源）**，两翼齐飞让 Agent 在进入 Review 前就能自检并留在轨道上 | [ ] |
+| `059` | [Pruning CODING_STANDARDS.md（精简编码规范文档）](./notes/059-pruning-coding-standards-精简编码规范文档.md) | `02:16` | `🟢 看笔记即可` | 确立 AI 时代核心法则——**确定性永远优先于非确定性**；重置出 421 行满是同事「沉积物（sediment）」的 `CODING_STANDARDS.md`，明确瘦身唯二出路（删除或转 Automated Check）并布置“关闭历史会话扫描”逆向借用 `/retro` 的审计练习；实战解答见 `060` | [ ] |
+| `060` | [Pruning CODING_STANDARDS.md Solution（精简编码规范文档实战解答）](./notes/060-pruning-coding-standards-solution-精简编码规范文档实战解答.md) | `05:42` | `🟡 按需跳看片段` | 69 秒实证审计抓出“`.prettierrc`/`.husky/` 未接线、37 文件格式违规”，6 刀将 `CODING_STANDARDS.md` 从 **421 行砍至 111 行**（保留 15 条附真实事故的判断型规则），并示范 **Secret Gist 跨会话暂存计划**与 **Skill 两半（Steps vs Reference）拆解复用**；**跳看 `00:25–01:35` 与 `03:50–05:35`** | [ ] |
+| `061` | [Our First Automated Checks（第一批自动化检查）](./notes/061-our-first-automated-checks-第一批自动化检查.md) | `04:02` | `🟢 看笔记即可` | 第一批检查架构设计与练习布置：论证 **Pre-Commit Hook 完胜 Per-Edit Hook**（避免重构中间态狂喷报错烧 Token），打破现成 Linter 思维引入 **`<= 5,000` tokens（`bytes / 4`）自定义单文件脚本**（防 10k 大文件迫使 Agent 盲目 `grep`），并立下 **`< 3 秒`** pre-commit 延迟铁预算；实演见 `062` | [ ] |
+| `062` | [Our First Automated Checks Solution（第一批自动化检查实战解答）](./notes/062-our-first-automated-checks-solution-第一批自动化检查实战解答.md) | `07:45` | `🔴 必看视频` | “用 CPU 周期换 Token”硬核实战：落地 `husky` + `lint-staged` + **报错即动态 `AGENTS.md`** 的 `check-file-tokens.js`（零基准成本动态注入拆分指南），现场抓包并压测砍掉 `13.9s` 臃肿钩子压回 `1.4s–2.1s`（否决 `pre-push`、归口 CI），亲手触发提交拦截验活并点透 **`pre-commit` 仅是可被 `HUSKY=0` 绕过的 Soft Gate，唯 CI 是 Hard Gate** | [ ] |
+| `066` | [Mutation Testing（变异测试实战）](./notes/066-mutation-testing-变异测试实战.md) | `04:16` | `🟢 看笔记即可` | 4 分钟原理与练习布置：拆解变异测试 5 步闭环（往源码注入微小缺陷给测试套件评分、让 Agent 极难靠水测试作弊）、Diff-Hunk 级局部收口策略，以及经 `/retro` 沉淀的项目本地 `mutation-testing` Skill（强约束只读 `reports/mutation/mutation.json`、`jq` 过滤，严禁误读陈旧缓存 `stryker-incremental.json`）；完整 Live Demo 全在 `067` | [ ] |
+| `067` | [Mutation Testing Solution（变异测试实战解答）](./notes/067-mutation-testing-solution-变异测试实战解答.md) | `04:01` | `🟡 按需跳看片段` | 仅耗 `46.5k`（5% 上下文）实战：Diff 级变异秒抓 `toContain("lesson")` 假绿断言（`55.56%→100%`），全文件突袭把存量测试打回 **`50%`** 并顺手挖出 `ts`/`js`/`sh`/`yml` 高亮缺失源码 Bug，补齐 17 测试升至 **`90%`**（661 全绿）并放过 7 个无害等价变异体；落地为 `AGENTS.md` 末位信息反馈而非 `pre-commit` 硬门禁；**跳看 `00:38–02:18`** 看 Stryker HTML 爆红与分诊 | [ ] |
+| `068` | [Data Sources（为 Agent 接入数据源）](./notes/068-data-sources-为Agent接入数据源.md) | `02:28` | `🟢 看笔记即可` | 2 分半纯概念过渡片：提出 `Model → Harness → Agent → Environment` 四层模型与“只接触文件系统+测试的 Agent 本质是瞎的”核心论断，盘点 7 类高杠杆数据源（开发/生产日志、实时前端、本地/只读生产库、Issue/Sentry/Bugsnag、客户通话逐字稿 Wiki），将 Automated Checks 与 Data Sources 统一归入 **Feedback Loops** 主线 | [ ] |
+| `069` | [Diagnosing Bugs（系统化 Bug 诊断循环）](./notes/069-diagnosing-bugs-系统化Bug诊断循环.md) | `02:13` | `🟢 看笔记即可` | 2 分钟技能引入与布题：拆解 `/diagnosing-bugs` 的核心铁律（造出能变红的 Tight Feedback Loop 前严禁猜根因，含最新官方 6 阶段门禁与脱敏规则），并借 DevUI 上下下拉框一好一坏、终端日志空白而报错藏在 Browser Console 的埋雷场景验证“无数据源则无闭环” | [ ] |
+| `070` | [Diagnosing Bugs Solution（系统化 Bug 诊断实战解答）](./notes/070-diagnosing-bugs-solution-系统化Bug诊断实战解答.md) | `02:47` | `🟡 按需跳看片段` | 仅耗 `1m 43s` / `31.3k`（`3.0%`）：借 Playwright 复用系统 Chrome 抓到 `promisify is not a function` 水合崩溃，揪出 `dev-ui-seed-count.ts` 将 `better-sqlite3` 拉进前端 Bundle 的根因，改用 `users.length` 删文件并在 `.dependency-cruiser.cjs` 加 `components-no-db-connection` 红绿边界规则；**跳看 `00:38–02:18`** 看闭环与验收表 | [ ] |
+| `071` | [Verifying Frontend Apps（前端应用自动化验证）](./notes/071-verifying-frontend-apps-前端应用自动化验证.md) | `03:01` | `🟢 看笔记即可` | 引入 `vercel-labs/agent-browser` CLI 给 Agent 装上“眼睛”（体感堪比模型升级），示范 `AGENTS.md` 指针 → `docs/agents/agent-browser.md` 沉淀项目暗坑（Hydration 滞后于 `networkidle`、Vite 首次加载重优化）与铁律“读 DOM 拿是非、截图作 PR 证据”，并布置 DevUI 选人面板修复与前后截图 PR 作业 | [ ] |
+| `072` | [Verifying Frontend Apps Solution（前端应用自动化验证实战解答）](./notes/072-verifying-frontend-apps-solution-前端应用自动化验证实战解答.md) | `02:52` | `🟡 按需跳看片段` | 打破“浏览器验证爆 Token”迷思：仅用 `2m 34s` / `43.3k`（`4.0%`），用 `agent-browser` 计数 `form[action*="/api/switch-user"]`（`44` vs `0`）完成双证复现与修复（`+16 -2`），产出带 **2×2 Before/After 截图表**与 `Merge Danger` 的 S-tier PR `#49` 并暴露 `gh` CLI 贴图变通暗坑；**跳看 `01:12–01:59`** 观摩 PR 渲染成片 | [ ] |
+| `073` | [Our Factory's Goal（软件工厂的目标与信任阶梯）](./notes/073-our-factorys-goal-软件工厂的目标与信任阶梯.md) | `04:49` | `🟢 看笔记即可` | 模块 6 自主工厂开篇总纲：先建稳前五章的「刹车（Brakes）」再踩「油门（Accelerators）」攀登 Trust Ladder（`1–5` → `50+` 并发 Agent），把 `Explore → Approve → Implement → Review → Merge` 五站按风险逐级 `HITL → AFK`（仅双向门 + 小爆炸半径 + 无数据迁移可自动合并），防工厂沦为 Slop Cannon | [ ] |
+| `074` | [Sandboxing The Factory（为工厂构建安全沙箱）](./notes/074-sandboxing-the-factory-为工厂构建安全沙箱.md) | `04:30` | `🟢 看笔记即可` | 确立「本地跑 `HITL`、远程沙箱跑 `AFK`」基础设施铁律：以 `1 server = 1 bot` 破除本地多开的资源争抢、整机爆炸半径与团队不可共享三大瓶颈，选用公开仓免费且紧贴 Issues/PRs 的 GitHub Actions 搭配 TypeScript 编排库 Sandcastle（`@ai-hero/sandcastle`，已对照最新 `v0.21.0` 的 11 种沙箱与 7 种 Agent） | [ ] |
+| `075` | [Setting Up Secrets And Permissions（配置密钥与最小权限）](./notes/075-setting-up-secrets-and-permissions-配置密钥与最小权限.md) | `06:07` | `🟡 按需跳看片段` | 打通 GitHub Actions 工厂认证与安全底座：用单仓 6 权限（含易漏的 `Workflows: RW`）Fine-grained `FACTORY_PAT` 打破默认 `GITHUB_TOKEN` 禁链式触发限制，拆解步级 Token 隔离与 `explore`/`apply` 双 Job 防线，配齐 `CLAUDE_CODE_OAUTH_TOKEN`（防终端换行坑）并锁死公开仓 `Collaborators only`；**按需跳看 `00:56–01:31` & `03:50–04:40`** | [ ] |
+| `076` | [Running Your Own Coding Agent（用 Sandcastle 运行自有 Agent）](./notes/076-running-your-own-coding-agent-用Sandcastle运行自有Agent.md) | `03:51` | `🟢 看笔记即可` | 非 Claude 订阅用户切换自有 Agent 指南：经由单点配置 `.sandcastle/agent-workflows/shared/common.ts`（覆盖 13 处引用）+ 4 步模板替换 Anthropic API Key / Codex 等 Harness（同步更新 5 个 YAML 共 6 处 CLI 安装与 18 处 Secret），提醒后续改用 `npm run cherry-pick` 替代 `reset` 防抹配置，并预警最新 Sandcastle `v0.21.0` 的 `CODEX_API_KEY` 与 `approvalsReviewer: "auto_review"` | [ ] |
+| `077` | [Your First Implementer（你的第一个自动实现者）](./notes/077-your-first-implementer-你的第一个自动实现者.md) | `03:43` | `🟢 看笔记即可` | 软件工厂首次点火练习短片：强调本地必须同步远端 `origin/main`（`git push --force-with-lease`），借 DevUI `Send feedback` 故意提一张带来源路由的情绪化吐槽 Issue `#1`（`Lesson notes look like garbage.`），用 `gh label create --force` 一键建齐 9 个工厂状态机标签，贴 `agent:implement` 实时盯盘 Actions 日志验活；实跑结果见 `078` | [ ] |
+| `078` | [Your First Implementer Solution（第一个自动实现者实战解答）](./notes/078-your-first-implementer-solution-第一个自动实现者实战解答.md) | `05:40` | `🟡 按需跳看片段` | 拆解首条全自动工厂流水线 `agent-implement.yml`（`10m 45s`）：单标签 `agent:implement` 触发无 `FACTORY_PAT` 隔离的 Sandcastle Implementer，硬扛 Husky `5,000` Token 上限拆路由并过 `675` 测试/`100%` 变异测试/三视图浏览器复验，开出带 Before/After 截图的 Draft PR `#3`（同时暴露原题照搬与 `lesson-viewer/` 零单测缺口）；**跳看 `03:02–05:21`** | [ ] |
+| `079` | [Splitting Build From Review（分离构建与审查阶段）](./notes/079-splitting-build-from-review-分离构建与审查阶段.md) | `00:48` | `🟢 看笔记即可` | 48 秒流程衔接与布题短片：点明过完 Automated Checks 的 PR `#3` 仍锁在 `Draft` 的原因，引入 `agent:review` 标签触发独立 `code-review` 工序（自动在分支提交修复并将 PR 从 `Draft` 转为 `Open` 交棒人类）；实操抓包全在 `080` | [ ] |
+| `080` | [Splitting Build From Review Solution（分离构建与审查实战解答）](./notes/080-splitting-build-from-review-solution-分离构建与审查实战解答.md) | `06:42` | `🔴 必看视频` | 自主工厂核心验证：完全不共享 Builder 上下文、刻意不读 PR 描述的冷启动 Reviewer（`5m 25s`）仅凭 Diff + `CODING_STANDARDS.md` + 原始 Issue，亲手推送 3 笔修复（跨课节笔记串味 `key` Bug、Trim 未保存卡死 Bug、路由越界查库与 `Number()` 漏洞），揭穿 `.oxlintrc.json` 偷加 7 条豁免，并输出 8 条 `Rules this review wanted and could not find` 直喂 `/retro` | [ ] |
+| `081` | [Retro A Run（对自主工厂运行做复盘）](./notes/081-retro-a-run-对自主工厂运行做复盘.md) | `01:55` | `🟢 看笔记即可` | 不到 2 分钟练习布题短片：将 `/retro` 从本地 HITL 会话拓展到远程 AFK GitHub Actions 运行轨迹——`/clear` 后把通向 PR `#3` 的 `review + implement` 双 Run URL 连同“评论文字墙重复”批评与 `Rules wanted` 清单一起喂给 `/retro`；完整纠偏与改造全在 `082` | [ ] |
+| `082` | [Retro A Run Solution（自主工厂运行复盘实战解答）](./notes/082-retro-a-run-solution-自主工厂运行复盘实战解答.md) | `08:46` | `🔴 必看视频` | 教科书级远程工厂 `/retro` 与 4 次实时人类纠偏（合入 PR `#4`）：改由 `review.ts` 代码拼接单一真相源根治评论重复、化解 `5,000` Token Hook 与 Reviewer 内战并坚持 Commit 批处理、落地 3 道红绿验证的新确定性检查并清除 3 大 CI 重复浪费；高能拦截 AI 保护内联 `why` 注释（转进 ADR）、放弃 24 路由高豁免规则并现场抓包 `AGENTS.md` 偷渡废指令 | [ ] |
 
 ---
 
@@ -131,33 +153,33 @@
 - [x] `057` [implement-spec For Refactors（用 `/implement-spec` 做架构重构）](./notes/057-implement-spec-for-refactors-用implement-spec做架构重构.md) (`11:16` · `🔴 必看视频`)
 
 ### 模块 5：自动化防线、编码规范修剪、Lint、变异测试与调试验证（`058–072`）
-- [ ] `058` Making Bad Code (Nearly) Impossible
-- [ ] `059` Pruning CODING_STANDARDS.md
-- [ ] `060` Pruning CODING_STANDARDS.md Solution
-- [ ] `061` Our First Automated Checks
-- [ ] `062` Our First Automated Checks Solution
+- [x] `058` [Making Bad Code (Nearly) Impossible（让坏代码几乎不可能出现）](./notes/058-making-bad-code-nearly-impossible-让坏代码几乎不可能出现.md) (`01:15` · `🟢 看笔记即可`)
+- [x] `059` [Pruning CODING_STANDARDS.md（精简编码规范文档）](./notes/059-pruning-coding-standards-精简编码规范文档.md) (`02:16` · `🟢 看笔记即可`)
+- [x] `060` [Pruning CODING_STANDARDS.md Solution（精简编码规范文档实战解答）](./notes/060-pruning-coding-standards-solution-精简编码规范文档实战解答.md) (`05:42` · `🟡 按需跳看片段`)
+- [x] `061` [Our First Automated Checks（第一批自动化检查）](./notes/061-our-first-automated-checks-第一批自动化检查.md) (`04:02` · `🟢 看笔记即可`)
+- [x] `062` [Our First Automated Checks Solution（第一批自动化检查实战解答）](./notes/062-our-first-automated-checks-solution-第一批自动化检查实战解答.md) (`07:45` · `🔴 必看视频`)
 - [ ] `063` Speeding Up Our Automated Checks
 - [ ] `064` Writing A Custom Lint Rule
 - [ ] `065` Writing A Custom Lint Rule Solution
-- [ ] `066` Mutation Testing
-- [ ] `067` Mutation Testing Solution
-- [ ] `068` Data Sources
-- [ ] `069` Diagnosing Bugs
-- [ ] `070` Diagnosing Bugs Solution
-- [ ] `071` Verifying Frontend Apps
-- [ ] `072` Verifying Frontend Apps Solution
+- [x] `066` [Mutation Testing（变异测试实战）](./notes/066-mutation-testing-变异测试实战.md) (`04:16` · `🟢 看笔记即可`)
+- [x] `067` [Mutation Testing Solution（变异测试实战解答）](./notes/067-mutation-testing-solution-变异测试实战解答.md) (`04:01` · `🟡 按需跳看片段`)
+- [x] `068` [Data Sources（为 Agent 接入数据源）](./notes/068-data-sources-为Agent接入数据源.md) (`02:28` · `🟢 看笔记即可`)
+- [x] `069` [Diagnosing Bugs（系统化 Bug 诊断循环）](./notes/069-diagnosing-bugs-系统化Bug诊断循环.md) (`02:13` · `🟢 看笔记即可`)
+- [x] `070` [Diagnosing Bugs Solution（系统化 Bug 诊断实战解答）](./notes/070-diagnosing-bugs-solution-系统化Bug诊断实战解答.md) (`02:47` · `🟡 按需跳看片段`)
+- [x] `071` [Verifying Frontend Apps（前端应用自动化验证）](./notes/071-verifying-frontend-apps-前端应用自动化验证.md) (`03:01` · `🟢 看笔记即可`)
+- [x] `072` [Verifying Frontend Apps Solution（前端应用自动化验证实战解答）](./notes/072-verifying-frontend-apps-solution-前端应用自动化验证实战解答.md) (`02:52` · `🟡 按需跳看片段`)
 
 ### 模块 6：构建自主 Software Factory（沙箱、多 Agent 工厂、Ratchet 与收官）（`073–103`）
-- [ ] `073` Our Factory's Goal
-- [ ] `074` Sandboxing The Factory
-- [ ] `075` Setting Up Secrets And Permissions
-- [ ] `076` Running Your Own Coding Agent
-- [ ] `077` Your First Implementer
-- [ ] `078` Your First Implementer Solution
-- [ ] `079` Splitting Build From Review
-- [ ] `080` Splitting Build From Review Solution
-- [ ] `081` Retro A Run
-- [ ] `082` Retro A Run Solution
+- [x] `073` [Our Factory's Goal（软件工厂的目标与信任阶梯）](./notes/073-our-factorys-goal-软件工厂的目标与信任阶梯.md) (`04:49` · `🟢 看笔记即可`)
+- [x] `074` [Sandboxing The Factory（为工厂构建安全沙箱）](./notes/074-sandboxing-the-factory-为工厂构建安全沙箱.md) (`04:30` · `🟢 看笔记即可`)
+- [x] `075` [Setting Up Secrets And Permissions（配置密钥与最小权限）](./notes/075-setting-up-secrets-and-permissions-配置密钥与最小权限.md) (`06:07` · `🟡 按需跳看片段`)
+- [x] `076` [Running Your Own Coding Agent（用 Sandcastle 运行自有 Agent）](./notes/076-running-your-own-coding-agent-用Sandcastle运行自有Agent.md) (`03:51` · `🟢 看笔记即可`)
+- [x] `077` [Your First Implementer（你的第一个自动实现者）](./notes/077-your-first-implementer-你的第一个自动实现者.md) (`03:43` · `🟢 看笔记即可`)
+- [x] `078` [Your First Implementer Solution（第一个自动实现者实战解答）](./notes/078-your-first-implementer-solution-第一个自动实现者实战解答.md) (`05:40` · `🟡 按需跳看片段`)
+- [x] `079` [Splitting Build From Review（分离构建与审查阶段）](./notes/079-splitting-build-from-review-分离构建与审查阶段.md) (`00:48` · `🟢 看笔记即可`)
+- [x] `080` [Splitting Build From Review Solution（分离构建与审查实战解答）](./notes/080-splitting-build-from-review-solution-分离构建与审查实战解答.md) (`06:42` · `🔴 必看视频`)
+- [x] `081` [Retro A Run（对自主工厂运行做复盘）](./notes/081-retro-a-run-对自主工厂运行做复盘.md) (`01:55` · `🟢 看笔记即可`)
+- [x] `082` [Retro A Run Solution（自主工厂运行复盘实战解答）](./notes/082-retro-a-run-solution-自主工厂运行复盘实战解答.md) (`08:46` · `🔴 必看视频`)
 - [ ] `083` Explore Before You Commit
 - [ ] `084` Explore Before You Commit Solution
 - [ ] `085` Chaining The Whole Factory
