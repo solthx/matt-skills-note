@@ -2,7 +2,7 @@
 
 本仓库用于系统记录学习 Matt Pocock 系列课程 ***Software Factories for Real Engineers***（结合官方开源技能集 [`mattpocock/skills`](https://github.com/mattpocock/skills)）的中文深度笔记、**⚡ 无损精华总结（替代看视频版）**、中英核心术语对照，以及**「是否推荐看原视频」的实战评语**。
 
-> **当前进度**：已完成 **28 / 97** 个已上传视频（`🔴 必看视频`: 5 ｜ `🟡 按需跳看片段`: 7 ｜ `🟢 看笔记即可`: 16；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
+> **当前进度**：已完成 **33 / 97** 个已上传视频（`🔴 必看视频`: 6 ｜ `🟡 按需跳看片段`: 8 ｜ `🟢 看笔记即可`: 19；`001–012` 待上传补齐）。每篇笔记顶部均配有 **「⚡ 无损精华总结」**，没时间看原片时读 60–90 秒即可拿走等价信息量。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 已完成笔记速查表（28 篇）
+## 📚 已完成笔记速查表（33 篇）
 
 > 勾选列用于你自己跟踪阅读/看片进度。
 
@@ -52,6 +52,11 @@
 | `038` | [Running The PR Skill（运行 PR 技能练习）](./notes/038-running-the-pr-skill-运行PR技能练习.md) | `01:56` | `🟢 看笔记即可` | 2 分钟练习布置短片：运行 `npm run create-pr seed-bookmarks-notes-diff` 生成 `+2,314 -2` 无正文 Draft PR `#34`，测试不手敲 `/pr` 自动命中 `pr` Skill 并按四维度评估与魔改模板；实操结果全在 `039` | [ ] |
 | `039` | [Running The PR Skill Solution（运行 PR 技能实战解答）](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) | `03:13` | `🟡 按需跳看片段` | 仅耗 `34.1k`（3% 上下文）自动跑完 `pr` Skill，靠对照 `GLOSSARY.md` 一枪揪出讲师越权看学员私密 Note、纯加表迁移仍属单向门、N+1、外键锁死、零新测试与撒谎注释；**跳看 `00:00–00:35` 与 `01:45–03:13`** 体会“烂代码先打回 Automated Review”的分诊术 | [ ] |
 | `040` | [The /code-review Skill（双轴代码审查技能）](./notes/040-the-code-review-skill-双轴代码审查技能.md) | `03:12` | `🟢 看笔记即可` | 拆解 `/code-review` 双轴并行子 Agent（**Standards 规范轴 + Spec 需求轴**）与反直觉指令分家——`/implement → AGENTS.md`（make it work）vs `/code-review → CODING_STANDARDS.md`（make it good）；附官方 12 条 Fowler Smell 基线、撞名冲突与递归雪崩避坑 | [ ] |
+| `041` | [Testing Out The Code Review Skill（试用代码审查技能）](./notes/041-testing-out-the-code-review-skill-试用代码审查技能.md) | `01:56` | `🟢 看笔记即可` | 2 分钟练习布置短片：强调调用 `/code-review` 时务必同步喂入 Spec Issue（`#35`）并追加 `and fix what you find` 主动修复（纯评论 Bot 反会拖慢人工评审）；完整排雷与修复演示在 `042` | [ ] |
+| `042` | [Testing Out The Code Review Skill Solution（试用代码审查技能实战解答）](./notes/042-testing-out-the-code-review-skill-solution-试用代码审查技能实战解答.md) | `05:10` | `🟡 按需跳看片段` | 双轴 `/code-review` 一轮揪出 PR `#34` 的 17 项隐患（讲师偷看学生笔记隐私漏洞、接口越权、12 条撒谎注释、N+1）并补齐服务层与 13 个测试；**跳看 `02:44–04:44`** Agent 凭代码证据与 `ADR 0001` 劝阻改 `CASCADE` 及 `/pr` 重写对比 | [ ] |
+| `043` | [Why Retro（为什么需要复盘技能）](./notes/043-why-retro-为什么需要复盘技能.md) | `03:17` | `🟢 看笔记即可` | 提出人工审查第三透镜 **Make It Matter**（“永不对 Agent 留两次相同评论”）与三层反向反馈闭环；拆解 `/retro` 翻查会话日志改造环境的 7 大类目与“机械违规做检查、主观判断进 `CODING_STANDARDS.md`”铁律 | [ ] |
+| `044` | [Trying Out Retro（试用复盘技能练习）](./notes/044-trying-out-retro-试用复盘技能练习.md) | `01:30` | `🟢 看笔记即可` | 1 分半练习布置短片：反面示范并删掉一次性实现评论 `"Use /bookmarks instead"`，强调留给 `/retro` 的 PR 评论应聚焦流程与规范模式，并附带 `Grab all the PR comments too.` 联查本地日志与 GitHub 评论 | [ ] |
+| `045` | [Trying Out Retro Solution（试用复盘技能实战解答）](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) | `07:16` | `🔴 必看视频` | 模块 3 压轴实战：5 条流程导向 PR 评论 + `/retro` 跨 6 个会话挖出「`+556` 行修复提交未再审」与「主干横幅注释反教坏 Agent」两大根因；示范严禁自动套用、否决过火规则、清理主干坏范例，并将纯文本注释升维为 `Markdown`/`PlainText` Branded Types 编译期防线 | [ ] |
 
 ---
 
@@ -93,11 +98,11 @@
 - [x] `038` [Running The PR Skill（运行 PR 技能练习）](./notes/038-running-the-pr-skill-运行PR技能练习.md) (`01:56` · `🟢 看笔记即可`)
 - [x] `039` [Running The PR Skill Solution（运行 PR 技能实战解答）](./notes/039-running-the-pr-skill-solution-运行PR技能实战解答.md) (`03:13` · `🟡 按需跳看片段`)
 - [x] `040` [The /code-review Skill（双轴代码审查技能）](./notes/040-the-code-review-skill-双轴代码审查技能.md) (`03:12` · `🟢 看笔记即可`)
-- [ ] `041` Testing Out The Code Review Skill
-- [ ] `042` Testing Out The Code Review Skill Solution
-- [ ] `043` Why Retro
-- [ ] `044` Trying Out Retro
-- [ ] `045` Trying Out Retro Solution
+- [x] `041` [Testing Out The Code Review Skill（试用代码审查技能）](./notes/041-testing-out-the-code-review-skill-试用代码审查技能.md) (`01:56` · `🟢 看笔记即可`)
+- [x] `042` [Testing Out The Code Review Skill Solution（试用代码审查技能实战解答）](./notes/042-testing-out-the-code-review-skill-solution-试用代码审查技能实战解答.md) (`05:10` · `🟡 按需跳看片段`)
+- [x] `043` [Why Retro（为什么需要复盘技能）](./notes/043-why-retro-为什么需要复盘技能.md) (`03:17` · `🟢 看笔记即可`)
+- [x] `044` [Trying Out Retro（试用复盘技能练习）](./notes/044-trying-out-retro-试用复盘技能练习.md) (`01:30` · `🟢 看笔记即可`)
+- [x] `045` [Trying Out Retro Solution（试用复盘技能实战解答）](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) (`07:16` · `🔴 必看视频`)
 
 ### 模块 4：拯救遗留代码、深浅模块、Seams 与架构重构（`046–057`）
 - [ ] `046` Rescuing A Legacy Codebase

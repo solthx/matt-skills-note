@@ -62,6 +62,14 @@
 | **Two-Axis Code Review（双轴代码审查）** | `/code-review` 的并行审查架构：同时派生互不污染上下文的 **Standards（是否写合规）** 与 **Spec（是否符合需求）** 两个子 Agent，分轴汇报且严禁跨轴合并重排。 | 单轴综合打分 Review | [040](./notes/040-the-code-review-skill-双轴代码审查技能.md) |
 | **CODING_STANDARDS.md** | 专供 `/code-review`（Standards 轴）读取的仓库代码规范文档，刻意对 `/implement` 隐藏以落实“`/implement` 靠 `AGENTS.md` 先跑通，`/code-review` 靠 `CODING_STANDARDS.md` 再打磨”。 | 把全部代码风格规则塞进 `AGENTS.md` | [040](./notes/040-the-code-review-skill-双轴代码审查技能.md) |
 | **Smell Baseline（代码坏味道基线）** | `code-review/SKILL.md` 内置的 12 条 Martin Fowler 代码坏味道清单（源自 *Refactoring* 第 3 章），作为仓库规范的下层兜底；仓库显式规范永远覆盖基线，且 Smell 仅为启发式判断。 | 硬性规范违规（Hard Violation） | [040](./notes/040-the-code-review-skill-双轴代码审查技能.md) |
+| **Proactive Auto-Fix Review（主动修复式审查）** | 要求自动化评审 Agent 对明确的规范/Spec 缺陷直接改代码并通过验证，仅将含糊或需拍板的边界决策升级给人类的协作模式，旨在提升 Human Review Speed。 | `Comment-only Review Bot`（只留评不动手） | [041](./notes/041-testing-out-the-code-review-skill-试用代码审查技能.md) |
+| **Make It Matter（让审查产生复利）** | 人工 Code Review 的第三透镜（与 `Speed`、`Priority` 并列）：将评审意见反向固化进确定性检查与审查规范，实现“永不对 Agent 留两次相同评论”。 | 单纯修完当前 PR 就合并 | [043](./notes/043-why-retro-为什么需要复盘技能.md) |
+| **Retrospective / `/retro`（环境复盘技能）** | 仅由用户显式触发（`disable-model-invocation: true`）的只提议型技能，通过审计本地会话日志（及可选 PR 评论）提出对 Agent 工作环境（导航、护栏、规范、工具、信息源）的改进方案，而非直接改业务代码。 | `Memory System`, `Auto-fixer` | [043](./notes/043-why-retro-为什么需要复盘技能.md) |
+| **Mechanical Violation vs Judgement Call（机械违规 vs 主观判断）** | `/retro` 分配防线的核心分诊标准：固定语法/禁用 API/文件位置等机械违规一律落入确定性检查（Lint/Hook/CI）；跨文件一致性等工具无法判定的主观判断才写入 `CODING_STANDARDS.md` 交给审查 Agent。 | 把所有约束全堆进 `CLAUDE.md` | [043](./notes/043-why-retro-为什么需要复盘技能.md) |
+| **Navigation Pointer（导航指针）** | 写入 `AGENTS.md`/`CLAUDE.md`（或超千行 `CODING_STANDARDS.md`）中的超短路径指引，指向真正的深层文档或关键模块，减少 Agent 摸索耗时同时避免全量污染上下文。 | 把完整规范正文塞进 `AGENTS.md` | [043](./notes/043-why-retro-为什么需要复盘技能.md) |
+| **Agents Suffer in Silence（Agent 静默受苦）** | Coding Agent 不会主动抱怨糟糕的仓库脚手架、缺失护栏或破损工具，只会默默多发工具调用绕路；因此必须定期用 `/retro` 读原始会话日志暴露环境短板。 | 假设“任务成功 = 环境健康” | [043](./notes/043-why-retro-为什么需要复盘技能.md) |
+| **In-Repo Bad Examples（主干反面教材效应）** | 仓库 `main` 分支存量代码里残留的旧惯例（如横幅注释、测试裸插库）；Agent 在缺乏相反规则时会主动效仿存量代码，因此新增规范时必须同步清理主干坏范例。 | 只写规范文档不清理旧代码 | [045](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) |
+| **Branded Types（TypeScript 品牌类型）** | 利用 TypeScript 类型系统附加唯一品牌标记，将易混淆的原始类型（如 `PlainText` 与 `Markdown`）升级为编译期互斥的名义类型，把脆弱的注释约束转化为 `tsc` 确定性防线。 | 用裸 `string` + 注释提醒 | [045](./notes/045-trying-out-retro-solution-试用复盘技能实战解答.md) |
 ---
 
 ## 二、课程实战项目（Cadence）领域词汇速查
